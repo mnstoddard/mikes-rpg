@@ -5,7 +5,7 @@ bottom of Settings, and every 🐞 report records which version it came from. Th
 in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
 
-## 0.27 · 28 November 2026 · Clean-up: old story leftovers, and getting ready for the emberfall server
+## 0.28 · 28 November 2026 · Clean-up: old story leftovers, and getting ready for the emberfall server
 
 - Story clean-up in the wiki: Archmage Vale's page now tells the same official story as everywhere else (nobody knows why the fire woke; Wick is blamed for the Sundering War, not the Emberfall). The Sundering War, Mages' Guild and History pages match. The Wick page no longer says the plinth shows an S. The Main questline lists The Training Ground instead of the old name The Old Sweeper.
 - Old story documents removed: the first story plan (the Wellspring, the Lighthall and the Lightkeepers), its quest list, and the three.js Version 1.0 plan. The wiki is the one place for the story now. The design doc uses today's names (refined emberstone and Ember trap, not soul gem and soul trap).
@@ -13,6 +13,16 @@ Each update adds 0.1 to the number. Version 1.0 is saved for the finished game o
 - Getting ready to move the live game to a new Render service called emberfall: step-by-step guide in docs/RENDER-SWITCH.md. The app already knows the old address, so once the new one is set, app players switch over by themselves. Nothing moves until the new service is running.
 - New docs/NEW-PROJECT-SETUP.md: how to set up a fresh Claude project for Emberfall, the pages to keep, and which old files aren't needed. The README is shorter and points to the wiki for how the game plays.
 - Nothing changes in how the web game or the app plays.
+
+## 0.27 · 28 November 2026 · Emberhold and the Emberhall in the app
+
+This update is for the Emberfall app (the Godot version). The web game is unchanged.
+
+- Emberhold is built properly in the app. Every house in the town plan has stone, timber-framed or plank walls, windows with frames, shutters and flower boxes, a front door, a pitched roof (red tiles, slate, dark tiles or thatch) and chimneys. Shops you can enter get a hanging sign, a lantern and barrels by the door.
+- The Emberhall looks like the castle the story describes: white walls with battlements, round corner towers with gold roofs (the north-east one tallest, with your lit window at the top), two gate towers with the Emberguard's red and gold banners, arched oak doors with gold bands, the glowing ring-of-fire mark over the door, and the Heart's flame burning on its spire.
+- Around town: the bell tower, round towers and battlements on the city wall, a stone arch over each gate, the Glass River with moving water, stone banks and mooring posts, bridge walls, the Light the Way lanterns, the Extinguished statues in the garden, the Training Ground's crafting stations, and grass, flowers and bushes on the lawns.
+- Inside the Emberhall: a polished marble floor, white walls with gold trim, marble columns, the Heart Shrine on a round stepped dais with a real flame, burning braziers, gold wall lamps, the Ember Circle's white statues, bookcases full of books, and embers drifting up through the air.
+- Going indoors switches to warm lamplight (and caves to a dim, cool light); stepping back outside brings back Heartvale's bright sunny daylight.
 
 ## 0.26 · 28 November 2026 · A guide for building Emberfall
 
