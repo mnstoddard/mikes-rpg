@@ -13,6 +13,15 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.26",
+    date: "2026-11-28",
+    title: "A guide for building Emberfall",
+    changes: [
+      { text: "New CLAUDE.md in the game's folder: the rules for how Claude builds Emberfall (simple explanations for Mike, test then merge, a version number and history entry for every update, keep the wiki current, original designs only), where every part of the game lives, and how the web game and the Emberfall app share one server, one set of game data and one version number." },
+      { text: "Nothing changes in the web game or the app." },
+    ],
+  },
+  {
     version: "0.25",
     date: "2026-11-28",
     title: "Lifelike walking, people, light and ground in the Emberfall app",
