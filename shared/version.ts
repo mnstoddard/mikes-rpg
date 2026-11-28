@@ -13,7 +13,7 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
-    version: "0.26",
+    version: "0.27",
     date: "2026-11-28",
     title: "Emberhold and the Emberhall in the app",
     changes: [
@@ -22,6 +22,15 @@ export const UPDATES: GameUpdate[] = [
       { text: "Around town in the app: the bell tower, round towers and battlements on the city wall, a stone arch over each gate, the Glass River with moving water, stone banks and mooring posts, bridge walls, the Light the Way lanterns, the Extinguished statues in the garden, the Training Ground's crafting stations, and grass, flowers and bushes on every lawn." },
       { text: "Inside the Emberhall in the app: a polished marble floor, white walls with gold trim, marble columns, the Heart Shrine on a round stepped dais with a real flame, burning braziers, gold wall lamps, the Ember Circle's white statues on their plinths, bookcases full of books in the library, and embers drifting up through the air." },
       { text: "In the app, going indoors now switches to warm lamplight (and caves to a dim, cool light), and stepping back outside brings back Heartvale's bright sunny daylight." },
+    ],
+  },
+  {
+    version: "0.26",
+    date: "2026-11-28",
+    title: "A guide for building Emberfall",
+    changes: [
+      { text: "New CLAUDE.md in the game's folder: the rules for how Claude builds Emberfall (simple explanations for Mike, test then merge, a version number and history entry for every update, keep the wiki current, original designs only), where every part of the game lives, and how the web game and the Emberfall app share one server, one set of game data and one version number." },
+      { text: "Nothing changes in the web game or the app." },
     ],
   },
   {

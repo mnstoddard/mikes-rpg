@@ -6,7 +6,7 @@ in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam
 (see docs/VERSION-1.0-PLAN.md).
 
-## 0.26 · 28 November 2026 · Emberhold and the Emberhall in the app
+## 0.27 · 28 November 2026 · Emberhold and the Emberhall in the app
 
 This update is for the Emberfall app (the Godot version). The web game is unchanged.
 
@@ -15,6 +15,11 @@ This update is for the Emberfall app (the Godot version). The web game is unchan
 - Around town: the bell tower, round towers and battlements on the city wall, a stone arch over each gate, the Glass River with moving water, stone banks and mooring posts, bridge walls, the Light the Way lanterns, the Extinguished statues in the garden, the Training Ground's crafting stations, and grass, flowers and bushes on the lawns.
 - Inside the Emberhall: a polished marble floor, white walls with gold trim, marble columns, the Heart Shrine on a round stepped dais with a real flame, burning braziers, gold wall lamps, the Ember Circle's white statues, bookcases full of books, and embers drifting up through the air.
 - Going indoors switches to warm lamplight (and caves to a dim, cool light); stepping back outside brings back Heartvale's bright sunny daylight.
+
+## 0.26 · 28 November 2026 · A guide for building Emberfall
+
+- New CLAUDE.md in the game's folder: the rules for how Claude builds Emberfall (simple explanations for Mike, test then merge, a version number and history entry for every update, keep the wiki current, original designs only), where every part of the game lives, and how the web game and the Emberfall app share one server, one set of game data and one version number.
+- Nothing changes in the web game or the app.
 
 ## 0.25 · 28 November 2026 · Lifelike walking, people, light and ground in the Emberfall app
 

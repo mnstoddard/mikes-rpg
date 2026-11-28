@@ -90,7 +90,7 @@ server on the app's login screen.
 3. The first time, Godot imports all the textures and models (this takes a minute or two).
 4. Press **Play** (the ▶ button at the top right).
 
-### How places are drawn (version 0.26)
+### How places are drawn (version 0.27)
 
 - `scripts/app/world_map.gd` lays the ground tiles. Then a dresser adds everything standing on them:
   - `town.gd` (outdoors): every house in the town plan (`buildings` in `data/world.json`) built from a kit of
