@@ -6,6 +6,11 @@ in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam
 (see docs/VERSION-1.0-PLAN.md).
 
+## 0.23 · 28 November 2026 · Simpler characters far away
+
+- Characters far from the camera are drawn with simpler shapes, so towns and the Emberhall run smoother with lots of people around. At normal camera distance a person takes about 12,000 triangles to draw instead of 30,000, and far away about 7,000. Up close (and in the Character Workshop) they're exactly as detailed as before, and from a distance they look the same.
+- The stone statues in the Emberhall and the garden use the same simpler shapes when you're not near them.
+
 ## 0.22 · 27 November 2026 · Ember Hill, your room in the tower, and the first lessons reworked
 
 - Everyone starts fresh: with 0.22 going live, every account and character (and everyone's farm plots) was erased, so all players begin again with the new opening and lessons. A copy was saved first, in case anything needs bringing back. Bug reports are kept.
