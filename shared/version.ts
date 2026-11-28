@@ -13,6 +13,16 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.29",
+    date: "2026-11-28",
+    title: "Who leads the Emberguard",
+    changes: [
+      { text: "Keeper Tomas now explains the Emberguard the way the story has it: the ranks you earn are Initiate, Ember, Flame, Blaze and Radiant, and the Emberguard is led by the six Emberwardens (one at each great shrine) and High Keeper Aldric at the Heart Shrine. The Emberwardens are leaders, not a rank above Radiant. The wiki's Emberwardens and Keeper Tomas pages match." },
+      { text: "Tidying for the new project: old files that aren't needed any more were removed from the project's shared folder (the first prototype, an early copy of the app's textures, old screenshots)." },
+      { text: "Nothing else changes in the web game or the app." },
+    ],
+  },
+  {
     version: "0.28",
     date: "2026-11-28",
     title: "Clean-up: old story leftovers, and getting ready for the emberfall server",

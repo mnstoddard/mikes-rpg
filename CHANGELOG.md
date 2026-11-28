@@ -5,6 +5,12 @@ bottom of Settings, and every 🐞 report records which version it came from. Th
 in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
 
+## 0.29 · 28 November 2026 · Who leads the Emberguard
+
+- Keeper Tomas now explains the Emberguard the way the story has it: the ranks you earn are Initiate, Ember, Flame, Blaze and Radiant, and the Emberguard is led by the six Emberwardens (one at each great shrine) and High Keeper Aldric at the Heart Shrine. The Emberwardens are leaders, not a rank above Radiant. The wiki's Emberwardens and Keeper Tomas pages match.
+- Tidying for the new project: old files that aren't needed any more were removed from the project's shared folder (the first prototype, an early copy of the app's textures, old screenshots).
+- Nothing else changes in the web game or the app.
+
 ## 0.28 · 28 November 2026 · Clean-up: old story leftovers, and getting ready for the emberfall server
 
 - Story clean-up in the wiki: Archmage Vale's page now tells the same official story as everywhere else (nobody knows why the fire woke; Wick is blamed for the Sundering War, not the Emberfall). The Sundering War, Mages' Guild and History pages match. The Wick page no longer says the plinth shows an S. The Main questline lists The Training Ground instead of the old name The Old Sweeper.
