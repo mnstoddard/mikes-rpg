@@ -30,6 +30,6 @@ summary: Every group and character in the story, including ones not in the game 
 
 ## The past
 
-[[King Aldemar XVIII]], [[Archmage Vale]], [[Wick]], [[The Ember Circle]], [[The Tenders]], [[The Extinguished]], [[Orla the Kind]].
+[[King Aldemar XVIII]], [[Archmage Vale]], [[Wick]], [[The Ember Circle]], [[The Cinder Creed]], [[The Extinguished]], [[Orla the Kind]].
 
 See also [[People in the game]] for everyone you can talk to today.

@@ -34,7 +34,7 @@ Their statues line the great hall of [[The Emberhall]]: the king, Vale, Crowe, F
 
 The Circle meant well. Only Vale knew that he'd twisted the working; the others believed it had simply gone terribly wrong, and built the shrines to make the Emberborn and put the land right.
 
-But they lived on the power their shrines pulled in, and over two centuries it corrupted them. When Vale created the [[Radiance Ceremony]] around year 200, the others looked away. Around year 400 Wick found out what the Ceremony really does, and the Circle split: the [[Sundering War]]. Vale's side won. Ivy and Reed were killed, and Wick was cut off from his shrine and driven into hiding.
+But they lived on the power their shrines pulled in, and over two centuries it corrupted them. When Vale created the [[Radiance Ceremony]] around year 200, the others looked away, Wick among them. Wick was the first to find his way back: he remembered [[The Cinder Creed]] he grew up with, and around year 400 he found out what the Ceremony really does, and the Circle split: the [[Sundering War]]. Vale's side won. Ivy and Reed were killed, and Wick was cut off from his shrine and driven into hiding.
 
 After the war the survivors became [[The Undying]]. They let the world believe the Circle had passed into legend, and took up the Emberwardens' posts as if they were heirs carrying old titles. The impostors in Ivy's and Reed's places did the same, and nobody has ever known the difference.
 

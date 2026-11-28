@@ -29,7 +29,7 @@ Leave notes on any book with ✏️ Suggest a change.
 >
 > The Aldmere built roads that ran from sea to mountains, bridges that still stand, and towers on every hill. You can still walk on their stones. Every King's Road you will ever travel was laid by them.
 >
-> Out in the country lived the Tenders, the farmers and foresters who kept the land. They had one rule, and you will still see it painted over old doorways: "Take only what the land gives back."
+> Out in the country, the farmers and foresters kept a way of life older than the kingdom itself: the Cinder Creed. You will still see its first rule carved over old doorways: "Give the land more than you take." As Aldmera grew rich, fewer and fewer kept it.
 >
 > The pride of the kingdom was the Ember Circle: the greatest mages in Aldmera, nine of them, led by the king himself. King Aldemar the Eighteenth was the last of his line. His two highest mages were Vale and Wick.
 >

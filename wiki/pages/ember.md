@@ -17,6 +17,6 @@ Where the ember runs close to the surface, you can see it.
 
 ## The one rule
 
-The land gives a little ember to everything, and takes it back when things die and rot. It's a circle. Take more than the land gives back, and that spot goes cold. Where it goes cold, things turn grey, sick and dark. That is [[The Withering]], [[The Blight]], and the spreading Dark Forest.
+The land gives a little ember to everything, and takes it back when things die and rot. It's a circle. Take more than the land gives back, and that spot goes cold; give back more than you take, and it grows warmer. Where it goes cold, things turn grey, sick and dark. That is [[The Withering]], [[The Blight]], and the spreading Dark Forest.
 
-The old country folk of [[Aldmera]] who lived by the rule were called [[The Tenders]]. Their saying is still painted over a few old doorways: *"Take only what the land gives back."*
+The oldest way of life in the land, [[The Cinder Creed]], is built on this rule. Its saying is still carved over a few old doorways: *"Give the land more than you take."*

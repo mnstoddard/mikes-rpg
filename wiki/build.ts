@@ -91,6 +91,10 @@ const RENAMES: [RegExp, string][] = [
   [/\bSouls?\b/g, "Ember"],
   [/\bsouls?\b/g, "ember"],
 ];
+/** Names only the wiki used, changed by hand (no automatic swap): [old name, name now]. */
+const WIKI_ONLY_RENAMES: [string, string][] = [
+  ["The Tenders, the Hearthwise (wiki only, until 0.32)", "The Cinder Creed: a way of life now, not a people"],
+];
 let renamedOnPage = false;
 function canon(text: string): string {
   let out = text;
@@ -682,7 +686,7 @@ function mechanicsPages() {
 function namesPage() {
   gamePage({ title: "Names", category: "Wiki", icon: "🏷️", sources: ["wiki/build.ts"], summary: "Old names from earlier versions of the game, and the names everything uses now." }, () => [
     "The game and the wiki both use the lore bible's names. Until version 0.10 the game had some older names, listed here so old notes and bug reports still make sense. When the wiki renames something before the game does (like the Radiants, now the Extinguished), or an old name slips back into the game's text, the wiki swaps it for the new one, and the page it's on says so at the bottom.",
-    table(["Old name", "Name now"], RENAMES.map(([re, to]) => [re.source.replace(/\\b|\(the \)\?|\?|\\/g, ""), to])),
+    table(["Old name", "Name now"], [...RENAMES.map(([re, to]) => [re.source.replace(/\\b|\(the \)\?|\?|\\/g, ""), to] as [string, string]), ...WIKI_ONLY_RENAMES]),
     "Ids inside the code (like `lighthall` or `soul_trap`) keep their old spelling so saved games keep working. Players never see them.",
   ].join("\n\n"));
 }

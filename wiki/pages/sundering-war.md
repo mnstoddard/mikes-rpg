@@ -18,7 +18,7 @@ infobox.Result: Vale's side wins; Frostfell freezes
 ::: secret
 ## What really happened
 
-Around year 400, Wick grew suspicious of the [[Radiance Ceremony]] and found out what it does: it doesn't give a champion's ember to new heroes, it pours it into Vale. He tried to stop the Ceremonies, and the Circle split.
+For centuries Wick went along with the rest of the Circle and didn't look too closely. What changed him was [[The Cinder Creed]] he grew up with: when the edges of his own region began to wither, he remembered it, started giving back, and started asking questions. Around year 400 he found out what the [[Radiance Ceremony]] does: it doesn't give a champion's ember to new heroes, it pours it into Vale. He tried to stop the Ceremonies, and the Circle split.
 
 - **With Vale:** Crowe, Flint, Merrow and Dunn. They had grown used to the power their shrines brought them, and chose to keep it.
 - **With Wick:** Ivy and Reed.

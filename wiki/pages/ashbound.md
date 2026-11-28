@@ -37,7 +37,7 @@ Wick knows how to do the same for a great shrine: **free** it, so everything it 
 :::
 
 ::: secret
-They're the good guys: Emberborn and [[The Rooted]] who know the truth about [[The shrines]] and the Ceremony, trying to cut the Undying off from the land. Their hope is Wick's research, and the [[Ember Seed]]. They live the [[The Tenders|Tender]] way, with hearths that burn without a shrine.
+They're the good guys: Emberborn and [[The Rooted]] who know the truth about [[The shrines]] and the Ceremony, trying to cut the Undying off from the land. Their hope is Wick's research, and the [[Ember Seed]]. They live by [[The Cinder Creed]], the oldest way of life in the land: give more to the land than you take. Their hearths burn without a shrine, and their name is a promise as much as a curse: bound to give their ash back to the land.
 :::
 
 ## People

@@ -24,11 +24,19 @@ His statue once stood in the great hall of [[The Emberhall]], a gift of thanks f
 ::: secret
 ## The truth
 
-Wick never tried to tear the shrines down. For four hundred years he believed, like the rest of the Circle, that the working had simply gone wrong and that the king died saving them.
+Wick never tried to tear the shrines down. But he wasn't always a hero either.
 
-**The war:** around year 400 he found out what the [[Radiance Ceremony]] really does, and tried to stop it. Ivy and Reed stood with him. They lost the Sundering War; Ivy and Reed were killed, and Wick was cut off from his shrine.
+**A country boy:** Wick grew up in the old country of [[Aldmera]], in a farming family that still kept [[The Cinder Creed]]. His mother's doorway carried its first rule: *"Give the land more than you take."* He was born with more ember than most, and was sent to [[Whitestone]] to train as a mage.
 
-**Three hundred years in hiding:** Wick is still immortal, but without a shrine he can't siphon, so he's far weaker than [[The Undying]]. He has spent three centuries researching and experimenting, trying to find a way to heal the land and undo the damage. That's why it's taken him so long. Somewhere along the way he began to suspect that Vale broke the working on purpose, but he can't prove it.
+**Losing his way:** in the Ember Circle he left the Creed behind, like everyone around him. The Circle's whole purpose was to take: more power, more warmth, more of [[The Emberheart]] for the kingdom. Wick believed in the great working as much as anyone. When it broke, he believed, like the rest of the Circle, that it had simply gone wrong and that the king died saving them.
+
+**Going along with it:** for centuries after the Fall, Wick lived on his shrine's ember like the others. He wasn't greedy the way Vale was, but he didn't look closely either. He trusted Vale, his oldest friend in the Circle. He accepted the [[Radiance Ceremony]] as a mercy for tired champions, and didn't ask why the brightest always seemed to fade first.
+
+**Coming back to his roots:** what woke him was the land. The far edges of his own region began to go grey, a little further every year, and the old words came back to him: *give the land more than you take.* He started drawing less from his own shrine, and the land around it warmed again. Then he started asking where everyone else's ember was going.
+
+**The war:** around year 400 he found out what the Ceremony really does. That was the moment he knew for certain that Vale had gone too far. He tried to stop the Ceremonies, and Ivy and Reed stood with him. They lost the [[Sundering War]]; Ivy and Reed were killed, and Wick was cut off from his shrine.
+
+**Three hundred years in hiding:** Wick is still immortal, but without a shrine he can't siphon, so he's far weaker than [[The Undying]]. He has spent three centuries researching and experimenting, trying to find a way to heal the land and undo the damage, and living by the Creed again: he takes almost nothing, and gives back what he can. That's why it's taken him so long. Somewhere along the way he began to suspect that Vale broke the working on purpose, but he can't prove it.
 
 **The Ashbound:** about twenty years ago he finally made his move. He reached [[Sable]], the Emberguard's brightest champion, before her Ceremony and showed her the truth. She vanished the night before, and together they started [[The Ashbound]]. Sable is its public face. Wick stays hidden.
 

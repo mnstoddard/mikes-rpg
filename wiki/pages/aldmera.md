@@ -11,7 +11,7 @@ infobox.Old_name: The Old Kingdom (before that, Aurel)
 ---
 **Aldmera** was the kingdom that covered the whole land before [[The Emberfall (disaster)|the Emberfall]], from the coast to the mountains to the far west. Its people were **the Aldmere**. It was ruled from [[Whitestone]] by eighteen kings of the same line, the last of them [[King Aldemar XVIII]], who also led [[The Ember Circle]].
 
-Aldmera built everywhere. Its roads, towers, bridges and towns stood all across the land, and their ruins still do: the King's Road in [[The Ashen Barrens]], drowned towers off [[Saltmere Coast]], bridges swallowed by the vines of [[The Tangle]]. The country folk, [[The Tenders]], lived by the rule *"Take only what the land gives back."*
+Aldmera built everywhere. Its roads, towers, bridges and towns stood all across the land, and their ruins still do: the King's Road in [[The Ashen Barrens]], drowned towers off [[Saltmere Coast]], bridges swallowed by the vines of [[The Tangle]]. Out in the country, a few still kept the old [[The Cinder Creed|Cinder Creed]], older than the kingdom itself: *"Give the land more than you take."* As Aldmera grew rich, fewer and fewer did.
 
 It fell during the forty years of the Emberfall. People today remember it as a golden age.
 
