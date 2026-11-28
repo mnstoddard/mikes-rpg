@@ -13,6 +13,15 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.30",
+    date: "2026-11-28",
+    title: "The Emberhall becomes a cathedral",
+    changes: [
+      { text: "The Emberhall in the app is now a great white cathedral instead of a castle: a tall nave with a steep gold roof, side aisles with flying buttresses, a transept with rose windows at both ends, two spired towers with the Emberguard's red and gold banners on the front, a deep pointed doorway with the oak doors, and a big glowing rose window over them that is the ring-of-fire mark. The Heart's flame burns in an open lantern under a tall gold spire over the middle, and your room is at the top of the slender north-east tower, the tallest of all." },
+      { text: "Nothing changes in the web game yet: it still shows the older castle shape." },
+    ],
+  },
+  {
     version: "0.29",
     date: "2026-11-28",
     title: "Who leads the Emberguard",

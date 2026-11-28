@@ -427,11 +427,13 @@ func _clutter(rng: RandomNumberGenerator, mid: Vector3, g: float, W: float, D: f
 
 # ------------------------------------------------------------------ the Emberhall
 
-## The Emberhall as the lore has it: a white castle-temple on Ember Hill, round
-## towers with gold roofs at the corners (the north-east one tallest, with your
-## lit window at the top), two square gate towers hung with red and gold
-## banners, battlements, arched oak doors with gold bands, the ring-of-fire mark
-## over the door, and the Heart's flame burning on its spire.
+## The Emberhall: a great white cathedral on Ember Hill. A tall nave with a
+## steep gold roof and side aisles held up by flying buttresses, a transept with
+## rose windows at both ends, two spired towers on the front with the
+## Emberguard's red and gold banners, a deep pointed doorway with oak doors and
+## gold bands under a rose window that is the ring-of-fire mark, the Heart's
+## flame in an open lantern under the gold spire over the crossing, and the
+## tall north-east tower with your lit window near the top.
 func _emberhall(b: Dictionary) -> void:
 	var g := map.ground(int(b.x) + int(b.w) / 2, int(b.y) + int(b.h) / 2)
 	var x0 := float(b.x) * T
@@ -442,137 +444,179 @@ func _emberhall(b: Dictionary) -> void:
 	var k := _kit(Vector3(cx, g, z0 + D * 0.5))
 	var white := Color(0.97, 0.96, 0.93)
 	var shade := Color(0.86, 0.84, 0.8)
-	# The hall: a long block, inset so the corner towers stand proud.
-	var hx0 := x0 + 3.5
-	var hx1 := x0 + W - 3.5
-	var hz0 := z0 + 3.0
-	var hz1 := z0 + D - 2.5
-	var hw := hx1 - hx0
-	var hd := hz1 - hz0
-	var hc := Vector3((hx0 + hx1) * 0.5, g, (hz0 + hz1) * 0.5)
-	var wall_h := 12.0
-	k.block("marble", hc + Vector3(0, 0.5, 0), Vector3(hw + 0.6, 1.0, hd + 0.6), shade) # plinth course
-	k.block("marble", hc + Vector3(0, wall_h * 0.5, 0), Vector3(hw, wall_h, hd), white)
-	# String courses.
-	for y: float in [4.2, 8.4]:
-		k.block("marble", hc + Vector3(0, y, 0), Vector3(hw + 0.25, 0.3, hd + 0.25), shade)
-	# Battlements round the top, with a parapet.
-	k.block("marble", hc + Vector3(0, wall_h + 0.2, 0), Vector3(hw + 0.5, 0.4, hd + 0.5), shade)
-	var tp := g + wall_h + 0.4
-	var corners := [Vector3(hx0 - 0.25, tp, hz0 - 0.25), Vector3(hx1 + 0.25, tp, hz0 - 0.25), Vector3(hx1 + 0.25, tp, hz1 + 0.25), Vector3(hx0 - 0.25, tp, hz1 + 0.25)]
-	for i in 4:
-		var a: Vector3 = corners[i]
-		var c: Vector3 = corners[(i + 1) % 4]
-		var inward := (hc - (a + c) * 0.5)
-		inward.y = 0
-		k.battlements("marble", a + inward.normalized() * 0.2, c + inward.normalized() * 0.2, 0.5, 1.0, white)
-	# The great roof: gold, pitched, ridge running north-south, set inside the parapet.
-	k.gable_roof("gold", "marble", hc + Vector3(0, wall_h + 0.4, 0), Vector3.BACK, hd - 0.6, hw - 1.4, 6.5, 0.2, Color(1, 1, 1), white)
-	k.block_turned("gold", hc + Vector3(0, wall_h + 0.4 + 6.6, 0), Vector3(hd - 0.6, 0.3, 0.4), _yaw(Vector3.BACK), Color(0.9, 0.85, 0.8))
-	# Tall arched windows down both long sides and on the back, warm light inside.
-	for side: float in [-1.0, 1.0]:
-		var n := Vector3(side, 0, 0)
-		var xw := hc.x + side * hw * 0.5
-		for i in 5:
-			var zz := hz0 + 4.0 + i * (hd - 8.0) / 4.0
-			_arch_window(k, Vector3(xw, g + 2.6, zz), n, 1.3, 5.2, white)
-	for i in 3:
-		var xx := hx0 + hw * (i + 1) / 4.0
-		_arch_window(k, Vector3(xx, g + 2.6, hz0), Vector3(0, 0, -1), 1.3, 5.2, white)
-	# Round towers at the corners, gold cone roofs; the north-east one is the tallest.
-	var tower_spots := [Vector3(hx0, g, hz0), Vector3(hx1, g, hz0), Vector3(hx0, g, hz1), Vector3(hx1, g, hz1)]
-	for i in 4:
-		var p: Vector3 = tower_spots[i]
-		var tall := 26.0 if i == 1 else 17.0
-		k.cylinder("marble", p, 3.6, 1.0, 16, shade)
-		k.cylinder("marble", p, 3.3, tall, 16, white)
-		k.cylinder("marble", p + Vector3(0, tall, 0), 3.7, 0.5, 16, shade)
-		for m in 10:
-			var a := TAU * m / 10.0
-			k.block_turned("marble", p + Vector3(cos(a) * 3.45, tall + 1.0, sin(a) * 3.45), Vector3(1.0, 1.0, 0.5), -a + PI * 0.5, white)
-		k.cone("gold", p + Vector3(0, tall + 0.5, 0), 3.4, 6.5 if i == 1 else 5.0, 16)
-		k.cylinder("gold", p + Vector3(0, tall + (6.4 if i == 1 else 4.9), 0), 0.12, 1.6, 6)
-		# Slit windows up the towers.
-		var out := (p - hc)
-		out.y = 0
-		out = out.normalized()
-		for s in range(1, int(tall / 4.0)):
-			k.block_turned("glass", p + out * 3.28 + Vector3(0, s * 4.0, 0), Vector3(0.35, 1.3, 0.1), _yaw(Vector3(out.z, 0, -out.x)))
-		if i == 1:
-			# Your room's window at the top of the tall tower, lit.
-			var lw := p + out * 3.3 + Vector3(0, tall - 2.4, 0)
-			k.block_turned("glass_lit", lw, Vector3(1.1, 1.6, 0.12), _yaw(Vector3(out.z, 0, -out.x)))
-			_lights.append([lw + out * 1.2, Color(1, 0.75, 0.45), 1.5, 6.0])
-	# Two square gate towers either side of the doors, with banners.
-	var front_z := hz1
+	var zf := z0 + D - 1.0 # the front (south) wall
+	var zb := z0 + 8.0 # the back of the nave, where the round apse starts
+	var nave_w := 12.0
+	var nave_h := 17.0
+	var aisle_w := 5.0
+	var aisle_h := 9.0
+	var nz := (zf + zb) * 0.5
+	var nlen := zf - zb
+	var cross_z := zb + 8.0
+	# --- The nave, its steep gold roof and the round apse at the back.
+	k.block("marble", Vector3(cx, g + 0.5, nz), Vector3(nave_w + 0.6, 1.0, nlen + 0.4), shade)
+	k.block("marble", Vector3(cx, g + nave_h * 0.5, nz), Vector3(nave_w, nave_h, nlen), white)
+	k.block("marble", Vector3(cx, g + nave_h + 0.15, nz), Vector3(nave_w + 0.5, 0.3, nlen + 0.3), shade)
+	k.gable_roof("gold", "marble", Vector3(cx, g + nave_h + 0.3, nz), Vector3.BACK, nlen + 0.6, nave_w + 1.0, 9.0, 0.2, Color(1, 1, 1), white)
+	k.block_turned("gold", Vector3(cx, g + nave_h + 9.4, nz), Vector3(nlen + 0.6, 0.3, 0.4), _yaw(Vector3.BACK), Color(0.9, 0.85, 0.8))
+	k.cylinder("marble", Vector3(cx, g, zb), nave_w * 0.5, nave_h, 14, white)
+	k.cone("gold", Vector3(cx, g + nave_h, zb), nave_w * 0.5 + 0.5, 9.0, 14)
+	for i in 5:
+		var a := PI + PI * (i + 0.5) / 5.0
+		var n := Vector3(cos(a), 0, sin(a))
+		_arch_window(k, Vector3(cx, g + 3.5, zb) + n * (nave_w * 0.5 - 0.05), n, 1.1, 6.5, white)
+		k.block_turned("marble", Vector3(cx, g + 7.0, zb) + Vector3(cos(a + PI / 10.0), 0, sin(a + PI / 10.0)) * (nave_w * 0.5 + 0.6), Vector3(1.2, 14.0, 0.9), _yaw(Vector3(-sin(a + PI / 10.0), 0, cos(a + PI / 10.0))), shade)
+	# --- The aisles either side, with lean-to roofs, tall windows and flying buttresses.
+	var az0 := zf - 7.0
 	for s: float in [-1.0, 1.0]:
-		var gp := Vector3(cx + s * 5.2, g, front_z + 0.8)
-		k.block("marble", gp + Vector3(0, 8.0, 0), Vector3(4.6, 16.0, 4.6), white)
-		k.block("marble", gp + Vector3(0, 0.5, 0), Vector3(5.0, 1.0, 5.0), shade)
-		k.block("marble", gp + Vector3(0, 16.2, 0), Vector3(5.0, 0.4, 5.0), shade)
-		var c0 := gp + Vector3(-2.4, 16.4, -2.4)
-		k.battlements("marble", c0, c0 + Vector3(4.8, 0, 0), 0.45, 1.0, white)
-		k.battlements("marble", c0 + Vector3(0, 0, 4.8), c0 + Vector3(4.8, 0, 4.8), 0.45, 1.0, white)
-		k.battlements("marble", c0, c0 + Vector3(0, 0, 4.8), 0.45, 1.0, white)
-		k.battlements("marble", c0 + Vector3(4.8, 0, 0), c0 + Vector3(4.8, 0, 4.8), 0.45, 1.0, white)
-		# The Emberguard's banner: red with a gold border and a gold flame.
-		var bp := gp + Vector3(0, 9.5, 2.33)
-		k.block("iron", bp + Vector3(0, 3.3, 0.1), Vector3(2.2, 0.1, 0.1), Color(0.3, 0.3, 0.3))
-		k.block("cloth", bp, Vector3(1.9, 6.4, 0.05), Color(0.7, 0.1, 0.08))
-		k.block("gold", bp + Vector3(0, 0, 0.03), Vector3(1.9, 0.18, 0.04))
-		k.block("gold", bp + Vector3(0, 2.9, 0.03), Vector3(1.9, 0.18, 0.04))
-		for e: float in [-1.0, 1.0]:
-			k.block("gold", bp + Vector3(e * 0.9, 0, 0.03), Vector3(0.14, 6.4, 0.04))
-		k.cone("gold", bp + Vector3(0, 0.6, 0.05), 0.5, 1.4, 6)
-		k.tri("cloth", bp + Vector3(-0.95, -3.2, 0.03), bp + Vector3(0.95, -3.2, 0.03), bp + Vector3(0, -4.0, 0.03), Vector3(0, 0, 1), Color(0.7, 0.1, 0.08))
-		_arch_window(k, gp + Vector3(0, 12.0, 2.3), Vector3(0, 0, 1), 0.8, 2.0, white)
-	# The doors: a carved stone arch, a pair of tall oak doors with gold bands and studs.
-	var dp := Vector3(cx, g, front_z + 0.05)
-	var dw := 4.2
-	var dh := 5.6
-	k.block("glass", dp + Vector3(0, dh * 0.5, 0.01), Vector3(dw, dh, 0.05), Color(0.2, 0.15, 0.1))
+		var ax := cx + s * (nave_w * 0.5 + aisle_w * 0.5)
+		var aisle_len := az0 - (cross_z + 4.0)
+		var amid := (az0 + cross_z + 4.0) * 0.5
+		k.block("marble", Vector3(ax, g + aisle_h * 0.5, amid), Vector3(aisle_w, aisle_h, aisle_len), white)
+		var slope := atan2(3.0, aisle_w)
+		k.box("gold", Transform3D(Basis(Vector3.BACK, slope * s), Vector3(ax, g + aisle_h + 1.6, amid)), Vector3(aisle_w / cos(slope) + 0.6, 0.25, aisle_len + 0.4))
+		var outer := cx + s * (nave_w * 0.5 + aisle_w)
+		var n := Vector3(s, 0, 0)
+		var bays := int(aisle_len / 5.0)
+		for i in bays:
+			var z := cross_z + 4.0 + (i + 0.5) * aisle_len / bays
+			_arch_window(k, Vector3(outer, g + 2.0, z), n, 1.4, 5.0, white)
+			# Clerestory windows high on the nave, above the aisle roof.
+			_arch_window(k, Vector3(cx + s * nave_w * 0.5, g + 11.5, z), n, 1.1, 3.6, white)
+			# A buttress pier between bays, with a pinnacle, and a flying arch to the nave wall.
+			var pz := cross_z + 4.0 + i * aisle_len / bays
+			if i == 0:
+				continue
+			var pier := Vector3(outer + s * 0.9, g, pz)
+			k.block("marble", pier + Vector3(0, 6.0, 0), Vector3(1.8, 12.0, 1.3), shade)
+			k.cone("gold", pier + Vector3(0, 12.0, 0), 0.75, 2.6, 4, Color(1, 1, 1), PI * 0.25)
+			var p0 := pier + Vector3(-s * 0.5, 11.2, 0)
+			var p1 := Vector3(cx + s * nave_w * 0.5, g + 14.5, pz)
+			var d := p1 - p0
+			var xa := d.normalized()
+			k.box("marble", Transform3D(Basis(xa, Vector3.BACK.cross(xa).normalized() * -1.0 if s < 0 else Vector3.BACK.cross(xa).normalized(), Vector3.BACK).orthonormalized(), (p0 + p1) * 0.5), Vector3(d.length(), 0.6, 0.8), shade)
+	# --- The transept, crossing the nave near the back, with a rose window at each end.
+	var tw := W - 2.0
+	k.block("marble", Vector3(cx, g + nave_h * 0.5, cross_z), Vector3(tw, nave_h, 8.0), white)
+	k.block("marble", Vector3(cx, g + nave_h + 0.15, cross_z), Vector3(tw + 0.4, 0.3, 8.4), shade)
+	k.gable_roof("gold", "marble", Vector3(cx, g + nave_h + 0.3, cross_z), Vector3.RIGHT, tw + 0.6, 9.0, 6.5, 0.2, Color(1, 1, 1), white)
 	for s: float in [-1.0, 1.0]:
-		var leaf := dp + Vector3(s * dw * 0.25, dh * 0.5 - 0.3, 0.12)
-		k.block("wood_oak", leaf, Vector3(dw * 0.5 - 0.06, dh - 0.6, 0.14), Color(0.62, 0.4, 0.24))
-		for yb: float in [0.8, 2.4, 4.0]:
-			k.block("gold", dp + Vector3(s * dw * 0.25, yb, 0.21), Vector3(dw * 0.5 - 0.2, 0.14, 0.04))
-			for st in 4:
-				k.block("gold", dp + Vector3(s * (0.35 + st * 0.45), yb + 0.22, 0.21), Vector3(0.08, 0.08, 0.06))
-		k.block("gold", dp + Vector3(s * 0.25, 2.6, 0.24), Vector3(0.1, 0.5, 0.1))
-	# The arch: two pillars and a ring of carved stones.
-	for s: float in [-1.0, 1.0]:
-		k.block("marble", dp + Vector3(s * (dw * 0.5 + 0.35), dh * 0.5 - 0.6, 0.25), Vector3(0.7, dh - 1.2, 0.6), shade)
-	var r := dw * 0.5 + 0.35
-	var arch_y := dh - 1.2
-	for i in 9:
-		var a := PI * i / 8.0
-		var p := dp + Vector3(cos(a) * r, arch_y + sin(a) * r, 0.25)
-		k.box("marble", Transform3D(Basis(Vector3.BACK, a - PI * 0.5), p), Vector3(0.75, 0.7, 0.6), shade)
-	k.block("marble", dp + Vector3(0, arch_y + r + 0.6, 0.2), Vector3(dw + 2.0, 0.4, 0.5), shade)
-	# The ring-of-fire mark over the door.
-	var ring := dp + Vector3(0, arch_y + r + 2.2, 0.1)
+		var e := Vector3(cx + s * tw * 0.5, g, cross_z)
+		_rose(k, e + Vector3(s * 0.08, 11.5, 0), Vector3(s, 0, 0), 2.4, shade)
+		_arch_window(k, e + Vector3(0, 2.0, -2.0), Vector3(s, 0, 0), 1.2, 5.0, white)
+		_arch_window(k, e + Vector3(0, 2.0, 2.0), Vector3(s, 0, 0), 1.2, 5.0, white)
+		for c: float in [-1.0, 1.0]:
+			k.block("marble", e + Vector3(s * 0.3, 9.5, c * 4.3), Vector3(1.2, 19.0, 1.2), shade)
+			k.cone("gold", e + Vector3(s * 0.3, 19.0, c * 4.3), 0.8, 3.0, 4, Color(1, 1, 1), PI * 0.25)
+	# --- Over the crossing: an open lantern with the Heart's flame, and a tall gold spire.
+	var sp := Vector3(cx, g + nave_h + 6.0, cross_z)
+	k.block("marble", sp + Vector3(0, 1.5, 0), Vector3(4.4, 3.0, 4.4), white)
+	k.block("marble", sp + Vector3(0, 3.1, 0), Vector3(4.9, 0.3, 4.9), shade)
+	for i in 8:
+		var a := TAU * i / 8.0
+		k.block("marble", sp + Vector3(cos(a) * 2.0, 5.0, sin(a) * 2.0), Vector3(0.45, 3.6, 0.45), white)
+	k.cylinder("marble", sp + Vector3(0, 6.8, 0), 2.6, 0.4, 8, shade)
+	k.cone("gold", sp + Vector3(0, 7.2, 0), 2.4, 14.0, 8)
+	k.cylinder("gold", sp + Vector3(0, 21.0, 0), 0.12, 1.8, 6)
+	k.cylinder("gold", sp + Vector3(0, 3.25, 0), 1.0, 0.5, 10, Color(1, 1, 1), true, 1.3)
+	_fires.append(sp + Vector3(0, 3.8, 0))
+	_lights.append([sp + Vector3(0, 4.8, 0), Color(1, 0.62, 0.28), 3.0, 14.0])
+	# --- The front: a tall gable between two spired towers.
+	k.block("marble", Vector3(cx, g + nave_h * 0.5, zf - 0.5), Vector3(nave_w + 0.4, nave_h, 1.4), white)
+	k.tri("marble", Vector3(cx - nave_w * 0.5 - 0.3, g + nave_h, zf + 0.2), Vector3(cx + nave_w * 0.5 + 0.3, g + nave_h, zf + 0.2), Vector3(cx, g + nave_h + 9.5, zf + 0.2), Vector3(0, 0, 1), white)
+	k.cone("gold", Vector3(cx, g + nave_h + 9.0, zf), 0.5, 2.5, 4, Color(1, 1, 1), PI * 0.25)
+	# The rose window over the door is the ring-of-fire mark, glowing.
+	var rose := Vector3(cx, g + 12.0, zf + 0.25)
+	_rose(k, rose, Vector3(0, 0, 1), 3.0, shade)
 	for i in 16:
 		var a := TAU * i / 16.0
-		k.box("ember_glow", Transform3D(Basis(Vector3.BACK, a), ring + Vector3(cos(a), sin(a), 0) * 1.1), Vector3(0.22, 0.5, 0.12))
-		k.box("ember_glow", Transform3D(Basis(Vector3.BACK, a + 0.2), ring + Vector3(cos(a + 0.2), sin(a + 0.2), 0) * 1.35), Vector3(0.12, 0.38, 0.1))
-	_lights.append([ring + Vector3(0, 0, 1.2), Color(1, 0.6, 0.25), 1.2, 6.0])
+		k.box("ember_glow", Transform3D(Basis(Vector3.BACK, a), rose + Vector3(cos(a), sin(a), 0.12) * 3.45), Vector3(0.3, 0.7, 0.12))
+	_lights.append([rose + Vector3(0, 0, 1.6), Color(1, 0.6, 0.25), 1.4, 7.0])
+	# The towers.
+	for s: float in [-1.0, 1.0]:
+		var tp := Vector3(cx + s * (nave_w * 0.5 + 3.2), g, zf - 3.0)
+		var th := 26.0
+		k.block("marble", tp + Vector3(0, 0.6, 0), Vector3(6.8, 1.2, 6.8), shade)
+		k.block("marble", tp + Vector3(0, th * 0.5, 0), Vector3(6.2, th, 6.2), white)
+		for y in [9.0, 18.0, th]:
+			k.block("marble", tp + Vector3(0, y, 0), Vector3(6.6, 0.35, 6.6), shade)
+		for c: float in [-1.0, 1.0]:
+			for c2: float in [-1.0, 1.0]:
+				k.block("marble", tp + Vector3(c * 3.1, th * 0.5, c2 * 3.1), Vector3(0.9, th, 0.9), shade)
+				k.cone("gold", tp + Vector3(c * 3.1, th + 0.2, c2 * 3.1), 0.6, 2.4, 4, Color(1, 1, 1), PI * 0.25)
+		k.cone("gold", tp + Vector3(0, th + 0.2, 0), 3.0, 13.0, 8, Color(1, 1, 1), PI / 8.0)
+		k.cylinder("gold", tp + Vector3(0, th + 13.0, 0), 0.1, 1.5, 6)
+		# Belfry openings, and tall windows below them on the front and sides.
+		for n: Vector3 in [Vector3(0, 0, 1), Vector3(s, 0, 0)]:
+			var face := tp + n * 3.12
+			_arch_window(k, face + Vector3(0, 19.5, 0), n, 1.6, 4.2, white)
+			_arch_window(k, face + Vector3(0, 10.5, 0), n, 1.0, 5.0, white)
+		# The Emberguard's banner on each tower's front: red, gold edges and a gold flame.
+		var bp := tp + Vector3(0, 5.6, 3.18)
+		k.block("iron", bp + Vector3(0, 2.6, 0.1), Vector3(2.2, 0.1, 0.1), Color(0.3, 0.3, 0.3))
+		k.block("cloth", bp, Vector3(1.9, 5.0, 0.05), Color(0.7, 0.1, 0.08))
+		k.block("gold", bp + Vector3(0, 2.3, 0.03), Vector3(1.9, 0.16, 0.04))
+		for e: float in [-1.0, 1.0]:
+			k.block("gold", bp + Vector3(e * 0.9, 0, 0.03), Vector3(0.14, 5.0, 0.04))
+		k.cone("gold", bp + Vector3(0, 0.3, 0.05), 0.5, 1.4, 6)
+		k.tri("cloth", bp + Vector3(-0.95, -2.5, 0.03), bp + Vector3(0.95, -2.5, 0.03), bp + Vector3(0, -3.3, 0.03), Vector3(0, 0, 1), Color(0.7, 0.1, 0.08))
+	# The doorway: three stepped pointed arches round a pair of tall oak doors with gold bands.
+	var dp := Vector3(cx, g, zf + 0.2)
+	var dw := 4.0
+	var dh := 5.2
+	k.block("glass", dp + Vector3(0, dh * 0.5, 0.01), Vector3(dw, dh, 0.05), Color(0.2, 0.15, 0.1))
+	for s: float in [-1.0, 1.0]:
+		k.block("wood_oak", dp + Vector3(s * dw * 0.25, dh * 0.5 - 0.3, 0.12), Vector3(dw * 0.5 - 0.06, dh - 0.6, 0.14), Color(0.62, 0.4, 0.24))
+		for yb in [0.8, 2.3, 3.8]:
+			k.block("gold", dp + Vector3(s * dw * 0.25, yb, 0.21), Vector3(dw * 0.5 - 0.2, 0.14, 0.04))
+			for st in 4:
+				k.block("gold", dp + Vector3(s * (0.35 + st * 0.42), yb + 0.22, 0.21), Vector3(0.08, 0.08, 0.06))
+		k.block("gold", dp + Vector3(s * 0.25, 2.5, 0.24), Vector3(0.1, 0.5, 0.1))
+	for ring in 3:
+		var r := dw * 0.5 + 0.35 + ring * 0.55
+		var depth := 0.3 + ring * 0.35
+		for s: float in [-1.0, 1.0]:
+			k.block("marble", dp + Vector3(s * r, (dh - 1.0) * 0.5, depth), Vector3(0.5, dh - 1.0, 0.5), shade if ring % 2 == 0 else white)
+			# A pointed arch: each side leans in to meet at the top.
+			var lean := 0.5
+			var arm := r / sin(lean) * 0.55
+			k.box("marble", Transform3D(Basis(Vector3.BACK, lean * s), dp + Vector3(s * r * 0.5, dh - 1.0 + arm * 0.45, depth)), Vector3(0.5, arm, 0.5), shade if ring % 2 == 0 else white)
 	# Lamps either side of the doors.
 	for s: float in [-1.0, 1.0]:
-		var lp := dp + Vector3(s * 3.4, 3.4, 0.5)
+		var lp := dp + Vector3(s * 4.2, 3.4, 1.2)
 		k.block("iron", lp, Vector3(0.36, 0.5, 0.36), Color(0.2, 0.2, 0.22))
 		k.block("glass_lit", lp, Vector3(0.26, 0.38, 0.26))
-	# The lantern turret on the ridge, where the Heart's flame burns for all the city to see.
-	var sp := Vector3(cx, g + wall_h + 0.4 + 6.0, hc.z)
-	k.block("marble", sp + Vector3(0, 2.5, 0), Vector3(3.4, 5.0, 3.4), white)
-	k.block("marble", sp + Vector3(0, 5.1, 0), Vector3(3.9, 0.3, 3.9), shade)
-	for sx: float in [-1.0, 1.0]:
-		for sz: float in [-1.0, 1.0]:
-			k.block("marble", sp + Vector3(sx * 1.5, 6.6, sz * 1.5), Vector3(0.5, 2.8, 0.5), white)
-	k.block("marble", sp + Vector3(0, 8.1, 0), Vector3(3.9, 0.3, 3.9), shade)
-	k.cone("gold", sp + Vector3(0, 8.25, 0), 2.6, 7.0, 4, Color(1, 1, 1), PI * 0.25)
-	k.cylinder("gold", sp + Vector3(0, 5.25, 0), 0.9, 0.5, 10, Color(1, 1, 1), true, 1.2)
-	_fires.append(sp + Vector3(0, 5.8, 0))
-	_lights.append([sp + Vector3(0, 6.6, 0), Color(1, 0.62, 0.28), 3.0, 14.0])
+	# --- The tall north-east tower: your room is at the top, its window lit.
+	var ne := Vector3(x0 + W - 4.0, g, z0 + 4.0)
+	var nh := 34.0
+	k.block("marble", ne + Vector3(0, nh * 0.5, 0), Vector3(5.2, nh, 5.2), white)
+	for y in [10.0, 20.0, nh]:
+		k.block("marble", ne + Vector3(0, y, 0), Vector3(5.6, 0.35, 5.6), shade)
+	for c: float in [-1.0, 1.0]:
+		for c2: float in [-1.0, 1.0]:
+			k.block("marble", ne + Vector3(c * 2.6, nh * 0.5, c2 * 2.6), Vector3(0.8, nh, 0.8), shade)
+			k.cone("gold", ne + Vector3(c * 2.6, nh + 0.2, c2 * 2.6), 0.55, 2.2, 4, Color(1, 1, 1), PI * 0.25)
+	k.cone("gold", ne + Vector3(0, nh + 0.2, 0), 2.6, 12.0, 8, Color(1, 1, 1), PI / 8.0)
+	k.cylinder("gold", ne + Vector3(0, nh + 12.0, 0), 0.1, 1.5, 6)
+	for n: Vector3 in [Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, -1)]:
+		_arch_window(k, ne + n * 2.62 + Vector3(0, 12.0, 0), n, 0.8, 3.0, white)
+	var lw := ne + Vector3(0, 0, 2.66) + Vector3(0, nh - 5.0, 0)
+	_arch_window(k, lw, Vector3(0, 0, 1), 1.3, 3.2, white)
+	_lights.append([lw + Vector3(0, 1.6, 1.4), Color(1, 0.75, 0.45), 1.5, 6.0])
+
+
+## A round rose window facing `n` (stone tracery spokes over warm glass).
+func _rose(k: MeshKit, c: Vector3, n: Vector3, r: float, stone: Color) -> void:
+	var face := Basis(Vector3.UP, atan2(n.x, n.z)) # turns the window to face n
+	k.box("glass_lit", Transform3D(face, c), Vector3(r * 1.66, r * 1.66, 0.06))
+	k.box("glass_lit", Transform3D(face * Basis(Vector3.BACK, PI * 0.25), c), Vector3(r * 1.66, r * 1.66, 0.06))
+	for i in 8:
+		var a := TAU * i / 8.0
+		k.box("marble", Transform3D(face * Basis(Vector3.BACK, a), c + face * Vector3(0, 0, 0.06)), Vector3(0.16, r * 1.9, 0.1), stone)
+	for i in 20:
+		var a := TAU * i / 20.0
+		k.box("marble", Transform3D(face * Basis(Vector3.BACK, a), c + face * (Vector3(cos(a), sin(a), 0) * r + Vector3(0, 0, 0.08))), Vector3(0.35, r * 0.34, 0.3), stone)
+	k.box("marble", Transform3D(face, c + face * Vector3(0, 0, 0.1)), Vector3(0.6, 0.6, 0.12), stone)
 
 
 func _arch_window(k: MeshKit, base: Vector3, n: Vector3, w: float, h: float, stone: Color) -> void:
