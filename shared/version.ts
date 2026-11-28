@@ -13,6 +13,15 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.33",
+    date: "2026-11-28",
+    title: "Saving the project's files for the move",
+    changes: [
+      { text: "Files that only lived in the old Claude project are now saved in the archive folder: the Lifelike Heroes source and body models, the Story Map builder, the Report Review page and its screenshots, every sound and music candidate, and progress pictures. archive/README.md says what each one is, so the new Emberfall project can use them." },
+      { text: "Nothing changes in the web game or the app." },
+    ],
+  },
+  {
     version: "0.32",
     date: "2026-11-28",
     title: "The Cinder Creed",

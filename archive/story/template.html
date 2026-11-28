@@ -1,0 +1,96 @@
+<title>Emberfall Story Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* Layout: one narrow reading column; every beat is a labelled row with two side-by-side cells, player's belief (lit) and the truth (in shadow). */
+:root{
+  --bg:#ECEEF1; --paper:#FFFFFF; --ink:#1A2027; --muted:#5B6470; --line:#D3D8DE;
+  --shadow-bg:#2A211D; --shadow-ink:#F1E6DC; --ember:#D9662B; --ember-soft:#F6DCCB; --clue:#2F6E8F; --clue-soft:#D9E9F1;
+  --display:"Alegreya SC", Georgia, "Times New Roman", serif;
+  --body:"Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111418; --paper:#1A1F25; --ink:#E6E9ED; --muted:#98A1AC; --line:#2C333B;
+  --shadow-bg:#2C1A12; --shadow-ink:#F3E2D4; --ember:#F08A4B; --ember-soft:#4A2615; --clue:#7DB8D6; --clue-soft:#173040; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111418; --paper:#1A1F25; --ink:#E6E9ED; --muted:#98A1AC; --line:#2C333B;
+  --shadow-bg:#2C1A12; --shadow-ink:#F3E2D4; --ember:#F08A4B; --ember-soft:#4A2615; --clue:#7DB8D6; --clue-soft:#173040; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 14px;max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.toggle:focus-visible,.cell.truth:focus-visible,nav a:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.toggle .dot{width:10px;height:10px;border-radius:50%;background:var(--ember)}
+body.hide-truth .toggle .dot{background:var(--muted)}
+nav.acts{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+nav.acts a{flex:none;color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:500;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 10px}
+.colhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding-block:8px}
+.colhead div{font-family:var(--display);font-weight:700;font-size:.95rem;letter-spacing:.03em;padding:6px 10px;border-radius:6px}
+.colhead .b{background:var(--paper);border:1px solid var(--line)}
+.colhead .t{background:var(--shadow-bg);color:var(--shadow-ink)}
+.act{margin-top:26px}
+.act-head h2{font-family:var(--display);font-weight:700;font-size:1.45rem;margin:0;text-wrap:balance}
+.act-head p{margin:2px 0 10px;color:var(--muted);font-size:.9rem}
+.status{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:4px;vertical-align:1px}
+.status.built{background:var(--ember-soft);color:var(--ink)}
+.status.planned{border:1px dashed var(--muted);color:var(--muted)}
+.beat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.beat-label{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding-top:4px;border-top:1px solid var(--line)}
+.beat-label .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;min-width:1.2em}
+.beat-label h3{margin:0;font-size:1.05rem;font-weight:700}
+.beat-label .where{flex-basis:100%;color:var(--muted);font-size:.82rem;font-style:italic;padding-left:calc(1.2em + 8px)}
+.chip{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:1px 6px}
+.chip.hint{background:var(--clue-soft);color:var(--clue)}
+.chip.reveal{background:var(--ember);color:#fff}
+.cell{min-width:0;font-size:.93rem;padding:10px 11px;border-radius:6px;overflow-wrap:anywhere}
+.cell.believe{background:var(--paper);border:1px solid var(--line)}
+.cell.truth{background:var(--shadow-bg);color:var(--shadow-ink);transition:filter .2s}
+.beat.is-reveal .cell.believe{border-color:var(--ember)}
+body.hide-truth .cell.truth{filter:blur(6px);cursor:pointer;user-select:none}
+body.hide-truth .cell.truth.peek{filter:none}
+.loose{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.loose h2{font-family:var(--display);font-size:1.3rem;margin:0 0 4px}
+.loose p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.loose ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.loose li{font-size:.93rem}
+.loose li strong{display:block}
+.foot{margin-top:20px;color:var(--muted);font-size:.82rem}
+@media (max-width:380px){.cell{font-size:.88rem;padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){.cell.truth{transition:none}}
+</style>
+<div class="wrap">
+  <h1>Emberfall Story Map</h1>
+  <p class="lede">What the player learns at each step of the story, next to what's really going on. Left is what the player hears and believes at that moment. Right is the truth behind it.</p>
+  <div class="legend">
+    <button class="toggle" id="toggle-truth" type="button" aria-pressed="false"><span class="dot"></span><span class="lbl">Hide the truth</span></button>
+    <span><span class="chip hint">Clue</span> a hint the player can notice</span>
+    <span><span class="chip reveal">Revealed</span> the player learns the truth here</span>
+  </div>
+  <nav class="acts" aria-label="Acts">%%NAV%%<a href="#loose">Loose ends</a></nav>
+  <div class="colhead" aria-hidden="true"><div class="b">What the player believes</div><div class="t">The truth</div></div>
+  %%ACTS%%
+  <section class="loose" id="loose">
+    <h2>Loose ends to work on</h2>
+    <p>Things I noticed while building this map that don't line up yet, or that the story hasn't decided.</p>
+    <ol>%%LOOSE%%</ol>
+  </section>
+  <p class="foot">Built from the Emberfall wiki and the quest text in the game (version 0.32). Prologue and Act 1 are in the game; Acts 2 to 4 and the endgame are the plan.</p>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('toggle-truth');
+  function set(on){document.body.classList.toggle('hide-truth',on);b.setAttribute('aria-pressed',on);b.querySelector('.lbl').textContent=on?'Show the truth':'Hide the truth';try{localStorage.setItem('hideTruth',on?'1':'0')}catch(e){}}
+  try{if(localStorage.getItem('hideTruth')==='1')set(true)}catch(e){}
+  b.addEventListener('click',function(){set(!document.body.classList.contains('hide-truth'))});
+  document.querySelectorAll('.cell.truth').forEach(function(c){
+    function peek(){if(document.body.classList.contains('hide-truth'))c.classList.toggle('peek')}
+    c.addEventListener('click',peek);
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();peek()}});
+  });
+})();
+</script>

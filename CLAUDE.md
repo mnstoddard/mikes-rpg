@@ -66,6 +66,7 @@ elements the wiki no longer has.
 | `godot/` | The Emberfall app (Godot 4.7). `scripts/app/` is the game client, `assets/` the textures, materials and characters, `art/style-guide.json` the art rules, `data/world.json` the exported world. See `godot/README.md`. |
 | `tools/` | Checks and helpers: `reach-check.ts`, `check-world.ts`, `playtest.ts`, `json-door-test.mjs`, `export-godot-data.ts`, `godot-art/`. |
 | `wiki/` | The Emberfall Wiki: `pages/*.md`, `build.ts`, built `emberfall-wiki.html`. |
+| `archive/` | Files saved from the old Claude project (Lifelike Heroes source, Story Map builder, Report Review page, sound candidates, screenshots). See `archive/README.md`. Not part of the game. |
 | `docs/` | `DESIGN.md` (the mechanics design and the reasons behind it), `AUDIO-CREDITS.md`, `RENDER-SWITCH.md` (moving the live game to the `emberfall` Render service), `NEW-PROJECT-SETUP.md` (setting up a Claude project for Emberfall). The story lives in the wiki, not here. |
 | `CHANGELOG.md`, `shared/version.ts` | The version history. |
 | `render.yaml` | The Render service (still `mikes-rpg` until the move to `emberfall` in `docs/RENDER-SWITCH.md` is done): free web service, auto-deploys `main`. Secrets `DATABASE_URL` and `ADMIN_PASSWORD` are set in the Render dashboard, never in code. |
