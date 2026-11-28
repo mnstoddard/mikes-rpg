@@ -13,6 +13,15 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.23",
+    date: "2026-11-28",
+    title: "Simpler characters far away",
+    changes: [
+      { text: "Characters far from the camera are drawn with simpler shapes, so towns and the Emberhall run smoother with lots of people around. At normal camera distance a person takes about 12,000 triangles to draw instead of 30,000, and far away about 7,000. Up close (and in the Character Workshop) they're exactly as detailed as before, and from a distance they look the same." },
+      { text: "The stone statues in the Emberhall and the garden use the same simpler shapes when you're not near them." },
+    ],
+  },
+  {
     version: "0.22",
     date: "2026-11-27",
     title: "Ember Hill, your room in the tower, and the first lessons reworked",

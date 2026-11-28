@@ -15,6 +15,8 @@ import * as THREE from "three";
 import { buildBody, BuildOptions, Fit, Joints } from "./body";
 import { CharacterRecipe, makeRecipe } from "./recipe";
 import { lerp } from "./shapes";
+import { makeLod } from "./lod";
+export { lodCamera } from "./lod";
 
 export type { CharacterRecipe } from "./recipe";
 export { CHARACTER_PRESETS, DEFAULT_RECIPE, LINEN, makeRecipe, recipeFromCode, undress } from "./recipe";
@@ -148,6 +150,8 @@ function targetPose(anim: CharacterAnim, t: number, rest: number): Pose {
 
 export interface CharacterOptions extends BuildOptions {
   anim?: CharacterAnim | null;
+  /** Use simpler shapes when the camera is far away (lod.ts). For characters in the game world. */
+  lod?: boolean;
 }
 
 /** Make a character from a recipe (missing settings use the defaults). */
@@ -158,6 +162,7 @@ export function createCharacter(recipe: Partial<CharacterRecipe> = {}, opts: Cha
   const object = new THREE.Group();
   object.add(body.root);
   body.root.position.y = 0.025; // the soles of the feet sit on y = 0
+  const lod = opts.lod ? makeLod(body.root) : null;
   let anim: CharacterAnim | null = opts.anim === undefined ? "idle" : opts.anim;
   let pose: Pose | null = null;
   let nextBlink = 2, blinkT = -1;
@@ -174,6 +179,7 @@ export function createCharacter(recipe: Partial<CharacterRecipe> = {}, opts: Cha
       anim = a;
     },
     update(dt, t) {
+      lod?.update(object);
       if (anim) {
         const tp = targetPose(anim, t, J.rest);
         if (!pose) pose = JSON.parse(JSON.stringify(tp)) as Pose;
@@ -211,6 +217,9 @@ export function createCharacter(recipe: Partial<CharacterRecipe> = {}, opts: Cha
         }
       }
     },
-    dispose: body.dispose,
+    dispose() {
+      lod?.dispose();
+      body.dispose();
+    },
   };
 }

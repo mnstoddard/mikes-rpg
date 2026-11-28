@@ -41,6 +41,7 @@ const tmpM = new THREE.Matrix4();
  * geometry is changed in place, so each needs a geometry of its own (not shared).
  */
 export function drape(meshes: THREE.Mesh[], J: DrapeJoints, fit: DrapeFit, shape: DrapeShape) {
+  for (const m of meshes) m.userData.noLod = true; // its shape changes every frame: no simpler copies (lod.ts)
   // Where the legs are this frame, worked out once and shared by the meshes.
   const pts = Array.from({ length: 8 }, V);
   const segs: Seg[] = [];
