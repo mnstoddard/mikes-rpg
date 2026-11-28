@@ -6,6 +6,11 @@ in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam
 (see docs/VERSION-1.0-PLAN.md).
 
+## 0.26 · 28 November 2026 · A guide for building Emberfall
+
+- New CLAUDE.md in the game's folder: the rules for how Claude builds Emberfall (simple explanations for Mike, test then merge, a version number and history entry for every update, keep the wiki current, original designs only), where every part of the game lives, and how the web game and the Emberfall app share one server, one set of game data and one version number.
+- Nothing changes in the web game or the app.
+
 ## 0.25 · 28 November 2026 · Lifelike walking, people, light and ground in the Emberfall app
 
 - Emberfall app (Godot): everyone has the new walk from the Lifelike Heroes page. Feet stay close together instead of waddling, heel then toe, knees bend, hips and shoulders turn against each other and the arms swing loosely. The steps now play at the speed people really move, so feet no longer skate, and starting and stopping eases in.
