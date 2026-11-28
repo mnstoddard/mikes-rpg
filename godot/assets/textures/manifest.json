@@ -2,7 +2,7 @@
  "grass": {
   "category": "Ground",
   "size": 1024,
-  "description": "Meadow grass, the main ground of the open world. Repeats every 2 m.",
+  "description": "Meadow grass, the main ground of the open world: thousands of single blades over soil, some dry. Repeats every 2 m.",
   "alpha": false,
   "repeat_m": 2.0
  },
@@ -16,21 +16,21 @@
  "dirt": {
   "category": "Ground",
   "size": 1024,
-  "description": "Bare soil for fields edges, digging spots and forest paths.",
+  "description": "Bare soil with pebbles and dry cracks, for field edges, digging spots and forest paths.",
   "alpha": false,
   "repeat_m": 2.0
  },
  "path": {
   "category": "Ground",
   "size": 1024,
-  "description": "Packed earth road, worn smooth by travellers.",
+  "description": "Packed earth road with worked-in gravel, worn smooth by travellers.",
   "alpha": false,
   "repeat_m": 2.0
  },
  "sand": {
   "category": "Ground",
   "size": 1024,
-  "description": "Soft beach and riverbank sand with gentle wind ripples.",
+  "description": "Soft beach and riverbank sand with gentle wind ripples, grains and the odd shell.",
   "alpha": false,
   "repeat_m": 2.0
  },
@@ -51,7 +51,7 @@
  "forest_floor": {
   "category": "Ground",
   "size": 1024,
-  "description": "Shady woodland floor with fallen leaves, needles and moss.",
+  "description": "Shady woodland floor: fallen leaves, pine needles, twigs and moss over dark soil.",
   "alpha": false,
   "repeat_m": 2.0
  },

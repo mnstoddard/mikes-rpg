@@ -1,6 +1,6 @@
 {
   "name": "Emberfall Godot art style",
-  "version": "1.2",
+  "version": "1.3",
   "look": "Sunlit storybook realism: bright, soft, stylized-but-lifelike 3D with lush open-world scenery. Clean readable shapes, rich but natural colour, soft light. All designs original to Emberfall.",
   "units": {
     "meter": 1.0,
@@ -65,9 +65,11 @@
   "lighting": {
     "sun": {
       "color": "#FFF1DC",
-      "energy": 1.6,
-      "elevation_deg": 50,
-      "shadow": "PCSS soft, light_angular_distance 1.0, shadow_blur 1.5"
+      "energy": 1.7,
+      "elevation_deg": 42,
+      "shadow": "PCSS soft, light_angular_distance 0.6, 4 cascades, normal bias 1.5",
+      "azimuth_deg": 65,
+      "angular_distance": 0.6
     },
     "sky": {
       "top": "#3F86DB",
@@ -78,16 +80,16 @@
     },
     "ambient": {
       "source": "sky",
-      "energy": 0.65
+      "energy": 0.55
     },
     "tonemap": {
-      "mode": "Filmic",
+      "mode": "ACES",
       "exposure": 1.0,
       "white": 6.0
     },
     "adjustments": {
-      "saturation": 1.12,
-      "contrast": 1.03
+      "saturation": 1.0,
+      "contrast": 1.05
     },
     "ssao": {
       "enabled": true,
@@ -103,7 +105,8 @@
     "fog": {
       "depth_fog_color": "#CFE6F5",
       "density": 0.0035,
-      "aerial_perspective": 0.5
+      "aerial_perspective": 0.5,
+      "sun_scatter": 0.12
     },
     "times_of_day": {
       "dawn": {
@@ -130,6 +133,15 @@
         "sky_top": "#0E1736",
         "horizon": "#2B3B6E"
       }
+    },
+    "ssil": {
+      "enabled": true,
+      "radius": 5.0,
+      "intensity": 1.0
+    },
+    "ssr": {
+      "enabled": true,
+      "max_steps": 48
     }
   },
   "palette": {
@@ -231,7 +243,7 @@
     "water": "custom shader: depth tint shallow->deep, soft foam at edges, small waves, roughness 0.05",
     "skin": "subsurface scattering 0.3, roughness 0.52, vertex colour for AO and lip/blush tint (vertex_color_use_as_albedo = true). Characters thread owns details."
   },
-  "characters": "Follow the approved lifelike hero style (character-creator/lifelike-preview). Natural proportions, slightly enlarged eyes, soft skin SSS, clean hair cards. Creatures: original, rounded and appealing, never copies of another game's creatures.",
+  "characters": "Follow the approved lifelike hero style (character-creator/lifelike-preview). Natural proportions, slightly enlarged eyes, soft skin SSS, clean hair cards. Creatures: original, rounded and appealing, never copies of another game's creatures. In Godot every person and creature gets the lifelike finish at runtime (scripts/characters/character_look.gd): skin subsurface scattering with warm transmittance, velvet rim, glassy clear-coated eyes, anisotropic hair highlights, cloth weave 3x finer than ground tiling. Motions play at the speed the feet really move.",
   "dont": [
     "No copying any existing game's characters, creatures, logos or textures.",
     "No outlines, toon ramps or flat-shaded facets.",

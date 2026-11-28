@@ -86,3 +86,65 @@ def periodic_lines(n, freq, axis=0, warp=None, sharp=1.0):
     c = ys if axis == 0 else xs
     if warp is not None: c = c + warp
     return 0.5 + 0.5 * np.cos(2 * np.pi * freq * c) ** 1 if sharp == 1 else (0.5 + 0.5 * np.cos(2 * np.pi * freq * c)) ** sharp
+
+# ---------------- stamped detail (lifelike ground, v1.3) ----------------
+# These draw many small things (grass blades, pebbles, leaves, needles) onto a
+# tileable canvas. Each one has a height, and a taller thing hides a lower one,
+# so layers overlap like the real thing. Everything wraps at the edges.
+
+class Canvas:
+    def __init__(self, n, col, h=None):
+        self.n = n
+        self.col = np.array(np.broadcast_to(col, (n, n, 3)), np.float32)
+        self.h = np.zeros((n, n), np.float32) if h is None else h.astype(np.float32).copy()
+        self.rough = np.full((n, n), 0.92, np.float32)
+
+    def _patch(self, cx, cy, r):
+        n = self.n
+        x0, y0 = int(np.floor(cx - r)), int(np.floor(cy - r))
+        size = int(np.ceil(2 * r)) + 2
+        ys = (np.arange(y0, y0 + size) % n)
+        xs = (np.arange(x0, x0 + size) % n)
+        gy, gx = np.mgrid[y0:y0 + size, x0:x0 + size].astype(np.float32)
+        return np.ix_(ys, xs), gx + 0.5 - cx, gy + 0.5 - cy
+
+    def blade(self, cx, cy, ang, length, width, base_h, tip_h, c_base, c_tip, rough=0.8):
+        """A tapered stroke from (cx, cy) along ang: grass blades, needles, twigs."""
+        idx, dx, dy = self._patch(cx + np.cos(ang) * length / 2, cy + np.sin(ang) * length / 2, length / 2 + width + 1)
+        dx = dx + np.cos(ang) * length / 2; dy = dy + np.sin(ang) * length / 2
+        ux, uy = np.cos(ang), np.sin(ang)
+        t = (dx * ux + dy * uy) / length                       # 0 at root, 1 at tip
+        side = np.abs(-dx * uy + dy * ux)
+        w = width * (1 - np.clip(t, 0, 1) * 0.85) * 0.5 + 0.35
+        cover = np.clip(w - side + 0.5, 0, 1) * ((t >= 0) & (t <= 1))
+        hh = base_h + (tip_h - base_h) * np.clip(t, 0, 1) + (1 - side / np.maximum(w, 1e-3)) * 0.15
+        on = (cover > 0.05) & (hh > self.h[idx])
+        a = cover * on
+        cc = c_base[None, None, :] + (c_tip - c_base)[None, None, :] * np.clip(t, 0, 1)[..., None]
+        sub = self.col[idx]
+        self.col[idx] = sub + (cc - sub) * a[..., None]
+        self.h[idx] = np.where(on, hh * a + self.h[idx] * (1 - a), self.h[idx])
+        self.rough[idx] = np.where(on, rough * a + self.rough[idx] * (1 - a), self.rough[idx])
+
+    def blob(self, cx, cy, rx, ry, ang, height, col, rough=0.85, dome=1.0, edge=1.0):
+        """A rounded thing seen from above: pebbles, leaves, clods."""
+        r = max(rx, ry)
+        idx, dx, dy = self._patch(cx, cy, r + 1.5)
+        ux, uy = np.cos(ang), np.sin(ang)
+        a1 = (dx * ux + dy * uy) / rx; a2 = (-dx * uy + dy * ux) / ry
+        d = np.sqrt(a1 * a1 + a2 * a2)
+        cover = np.clip((1 - d) * r / edge + 0.5, 0, 1)
+        hh = height * np.sqrt(np.clip(1 - d * d, 0, 1)) ** dome
+        on = (cover > 0.02) & (hh + 0.02 > self.h[idx])
+        a = cover * on
+        # light from the top-left so each stone reads as round (subtle; real light does the rest)
+        lit = 1 + 0.12 * np.clip(-(a1 * ux - a2 * uy) * 0.5 - 0.0, -1, 1) - 0.18 * d ** 3
+        cc = col[None, None, :] * lit[..., None]
+        sub = self.col[idx]
+        self.col[idx] = sub + (cc - sub) * a[..., None]
+        self.h[idx] = np.where(on, np.maximum(hh, self.h[idx] * (1 - a)), self.h[idx])
+        self.rough[idx] = np.where(on, rough * a + self.rough[idx] * (1 - a), self.rough[idx])
+
+def jitter_col(r, c, amt):
+    """A colour with a little random variation (each blade/stone slightly different)."""
+    return np.clip(c * (1 + r.normal(0, amt, 3) * 0.15) * (1 + r.normal(0, amt)), 0, 1).astype(np.float32)
