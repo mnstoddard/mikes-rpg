@@ -5,6 +5,11 @@ bottom of Settings, and every 🐞 report records which version it came from. Th
 in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
 
+## 0.30 · 28 November 2026 · The Emberhall becomes a cathedral
+
+- The Emberhall in the app is now a great white cathedral instead of a castle: a tall nave with a steep gold roof, side aisles with flying buttresses, a transept with rose windows at both ends, two spired towers with the Emberguard's red and gold banners on the front, a deep pointed doorway with the oak doors, and a big glowing rose window over them that is the ring-of-fire mark. The Heart's flame burns in an open lantern under a tall gold spire over the middle, and your room is at the top of the slender north-east tower, the tallest of all.
+- Nothing changes in the web game yet: it still shows the older castle shape.
+
 ## 0.29 · 28 November 2026 · Who leads the Emberguard
 
 - Keeper Tomas now explains the Emberguard the way the story has it: the ranks you earn are Initiate, Ember, Flame, Blaze and Radiant, and the Emberguard is led by the six Emberwardens (one at each great shrine) and High Keeper Aldric at the Heart Shrine. The Emberwardens are leaders, not a rank above Radiant. The wiki's Emberwardens and Keeper Tomas pages match.
