@@ -27,7 +27,7 @@ The Emberhall stands on **Ember Hill**, a raised stone terrace with battlements 
 
 From outside it looks like a castle: round white towers with gold roofs at its four corners, two square gate towers hung with the Emberguard's red and gold banners either side of the entrance, and battlements along the tops of its walls. The front door is a pair of tall arched oak doors with gold bands and studs, in a carved stone arch; they swing open as you walk up. The north-east tower is the tallest, with a lit window at the top: that's your room.
 
-## In the Emberfall app (version 0.25)
+## In the Emberfall app (version 0.26)
 
 The app shows the Emberhall exactly as described above: white walls with battlements, four round corner towers with gold cone roofs (the north-east one tallest, with your lit window near the top), the two square gate towers with red and gold banners, the arched oak doors with gold bands and studs, and the glowing ring-of-fire mark over them. Its great roof is gold, and a small open turret on the ridge holds the Heart's flame, so you can see it burning from all over the city.
 

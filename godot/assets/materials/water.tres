@@ -17,6 +17,7 @@ ao_light_affect = 0.3
 roughness = 1.0
 roughness_texture = ExtResource("3")
 roughness_texture_channel = 1
+texture_filter = 5
 transparency = 1
 albedo_color = Color(0.1843, 0.6235, 0.8118, 0.85)
 metallic_specular = 0.8

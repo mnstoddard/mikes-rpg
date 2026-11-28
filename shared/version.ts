@@ -13,7 +13,7 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
-    version: "0.25",
+    version: "0.26",
     date: "2026-11-28",
     title: "Emberhold and the Emberhall in the app",
     changes: [
@@ -21,7 +21,20 @@ export const UPDATES: GameUpdate[] = [
       { text: "The Emberhall in the app looks like the castle the story describes: white walls with battlements, round corner towers with gold roofs (the north-east one tallest, with your lit window at the top), two gate towers hung with the Emberguard's red and gold banners, arched oak doors with gold bands, the glowing ring-of-fire mark over the door, and the Heart's flame burning on its spire for the whole city to see." },
       { text: "Around town in the app: the bell tower, round towers and battlements on the city wall, a stone arch over each gate, the Glass River with moving water, stone banks and mooring posts, bridge walls, the Light the Way lanterns, the Extinguished statues in the garden, the Training Ground's crafting stations, and grass, flowers and bushes on every lawn." },
       { text: "Inside the Emberhall in the app: a polished marble floor, white walls with gold trim, marble columns, the Heart Shrine on a round stepped dais with a real flame, burning braziers, gold wall lamps, the Ember Circle's white statues on their plinths, bookcases full of books in the library, and embers drifting up through the air." },
-      { text: "Bright, sunny light for Heartvale and Emberhold in the app, with soft shadows and a clear blue sky; warm lamplight indoors." },
+      { text: "In the app, going indoors now switches to warm lamplight (and caves to a dim, cool light), and stepping back outside brings back Heartvale's bright sunny daylight." },
+    ],
+  },
+  {
+    version: "0.25",
+    date: "2026-11-28",
+    title: "Lifelike walking, people, light and ground in the Emberfall app",
+    changes: [
+      { text: "Emberfall app (Godot): everyone has the new walk from the Lifelike Heroes page. Feet stay close together instead of waddling, heel then toe, knees bend, hips and shoulders turn against each other and the arms swing loosely. The steps now play at the speed people really move, so feet no longer skate, and starting and stopping eases in." },
+      { text: "Emberfall app: people look more real. Skin lets light soak in so it looks soft and warm, eyes are glassy, hair has strand highlights, beards are matte, cloth weave is finer, and skin no longer pokes through clothes." },
+      { text: "Emberfall app: townsfolk look around, chat or have a drink while standing, and turn to face you when you talk to them. People and monsters flinch when hit." },
+      { text: "Emberfall app: brighter, more natural sunlight. The sun comes from the side so faces and shapes have depth, light bounces off the ground, shadows are crisper, and colours are filmic instead of oversaturated." },
+      { text: "Emberfall app: new ground textures. Grass is thousands of single blades, dirt has pebbles and dry cracks, paths have packed gravel, sand has grains and shells, and the forest floor has leaves, needles, twigs and moss. Textures stay sharp when seen at a low angle." },
+      { text: "Nothing changes in the web game." },
     ],
   },
   {

@@ -67,80 +67,50 @@ static func no_shadow(key: String) -> bool:
 	return key in ["fire", "glass", "glass_lit", "ember_glow"]
 
 
-## Sets the sky, sun, fog and ambient light for an area.
-## kind: "outdoor", "indoor" or "cave". region: the area id, for regional moods later.
-static func apply(env: Environment, sun: DirectionalLight3D, kind: String, _region := "") -> void:
+static var _outdoor: Environment
+static var _indoor: Environment
+static var _cave: Environment
+
+
+## Sets the light for an area. Outdoors keeps the shared style guide's sunny day
+## (assets/environment/emberfall_day.tres, Heartvale's bright sun); indoors gets
+## warm lamplight and caves a dim, cool light. kind: "outdoor", "indoor" or "cave".
+static func apply(world_env: WorldEnvironment, sun: DirectionalLight3D, kind: String) -> void:
+	if _outdoor == null:
+		_outdoor = world_env.environment
 	if kind == "outdoor":
-		# Heartvale and Emberhold: a bright, clear, sunny day.
-		var sky_mat := ProceduralSkyMaterial.new()
-		sky_mat.sky_top_color = Color(0.2, 0.45, 0.85)
-		sky_mat.sky_horizon_color = Color(0.66, 0.8, 0.94)
-		sky_mat.sky_curve = 0.12
-		sky_mat.ground_bottom_color = Color(0.3, 0.38, 0.25)
-		sky_mat.ground_horizon_color = Color(0.66, 0.78, 0.86)
-		sky_mat.sun_angle_max = 20.0
-		sky_mat.sun_curve = 0.1
-		var sky := Sky.new()
-		sky.sky_material = sky_mat
-		env.background_mode = Environment.BG_SKY
-		env.sky = sky
-		env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-		env.ambient_light_energy = 0.75
-		env.ambient_light_sky_contribution = 1.0
-		env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-		env.ssr_enabled = false
-		env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-		env.tonemap_exposure = 1.05
-		env.tonemap_white = 6.0
-		env.fog_enabled = true
-		env.fog_light_color = Color(0.74, 0.85, 0.96)
-		env.fog_density = 0.0011
-		env.fog_sky_affect = 0.25
-		env.fog_aerial_perspective = 0.35
-		env.ssao_enabled = true
-		env.ssao_radius = 1.2
-		env.ssao_intensity = 1.6
-		env.ssil_enabled = true
-		env.ssil_radius = 4.0
-		env.ssil_intensity = 0.8
-		env.glow_enabled = true
-		env.glow_intensity = 0.4
-		env.glow_bloom = 0.03
-		env.glow_hdr_threshold = 1.2
-		env.adjustment_enabled = true
-		env.adjustment_contrast = 1.06
-		env.adjustment_saturation = 1.12
+		world_env.environment = _outdoor
 		if sun:
 			sun.visible = true
-			sun.light_color = Color(1.0, 0.95, 0.85)
-			sun.light_energy = 2.1
-			sun.rotation = Vector3(deg_to_rad(-52), deg_to_rad(-35), 0)
-			sun.shadow_enabled = true
-			sun.shadow_blur = 1.2
-			sun.light_angular_distance = 0.6
-			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-			sun.directional_shadow_max_distance = 140.0
-	else:
-		# Indoors: warm lamplight and a dark background. Caves: dimmer and cooler.
-		var cave := kind == "cave"
-		env.background_mode = Environment.BG_COLOR
-		env.background_color = Color(0.02, 0.02, 0.03)
-		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		env.ambient_light_color = Color(0.36, 0.4, 0.5) if cave else Color(0.9, 0.85, 0.8)
-		env.ambient_light_energy = 0.35 if cave else 0.55
-		env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-		env.fog_enabled = false
-		env.ssao_enabled = true
-		env.ssao_intensity = 2.0
-		env.ssil_enabled = true
-		env.ssil_intensity = 1.0
-		env.glow_enabled = true
-		env.glow_intensity = 0.7
-		env.glow_bloom = 0.08
-		env.glow_hdr_threshold = 0.9
-		env.ssr_enabled = not cave # polished marble floors reflect the fire
-		env.ssr_max_steps = 48
-		env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-		env.tonemap_exposure = 1.1
-		if sun:
-			sun.visible = false
+		return
+	if sun:
+		sun.visible = false
+	var cave := kind == "cave"
+	if cave and _cave == null:
+		_cave = _lamplight(true)
+	if not cave and _indoor == null:
+		_indoor = _lamplight(false)
+	world_env.environment = _cave if cave else _indoor
+
+
+static func _lamplight(cave: bool) -> Environment:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.02, 0.02, 0.03)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.36, 0.4, 0.5) if cave else Color(0.9, 0.85, 0.8)
+	env.ambient_light_energy = 0.35 if cave else 0.55
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	env.ssao_enabled = true
+	env.ssao_intensity = 2.0
+	env.ssil_enabled = true
+	env.ssil_intensity = 1.0
+	env.ssr_enabled = not cave # polished marble floors reflect the fire
+	env.ssr_max_steps = 48
+	env.glow_enabled = true
+	env.glow_intensity = 0.7
+	env.glow_bloom = 0.08
+	env.glow_hdr_threshold = 0.9
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.1
+	return env

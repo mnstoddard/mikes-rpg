@@ -144,8 +144,8 @@ func _enter_area(a: Dictionary) -> void:
 	# Outdoors: Heartvale's sunny sky. Indoors: warm lamplight. Caves: dim.
 	if _lighting:
 		var env := _lighting.get_node_or_null("WorldEnvironment") as WorldEnvironment
-		if env and env.environment:
-			TownLook.apply(env.environment, _lighting.get_node_or_null("Sun") as DirectionalLight3D, str(a.get("kind", "outdoor")), str(a.get("id", "")))
+		if env:
+			TownLook.apply(env, _lighting.get_node_or_null("Sun") as DirectionalLight3D, str(a.get("kind", "outdoor")))
 	for n in map.npcs:
 		if str(n.get("kind", "")) != "person" or not _in_area(int(n.x), int(n.y)):
 			continue
@@ -228,6 +228,9 @@ func _click(screen: Vector2) -> void:
 			best_d = d
 			best = str(key).substr(2)
 	if best != "":
+		var me_av: Avatar = avatars.get("p:" + me_id)
+		if me_av:
+			(avatars["n:" + best] as Avatar).greet(me_av.position)
 		for n in map.npcs:
 			if str(n.id) == best:
 				npc_clicked.emit(n)

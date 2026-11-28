@@ -20,8 +20,7 @@ func _init() -> void:
 	var node := map.build_area(area)
 	root3d.add_child(node)
 	print("built in ", Time.get_ticks_msec() - t0, " ms")
-	var env := (light.get_node("WorldEnvironment") as WorldEnvironment).environment
-	TownLook.apply(env, light.get_node("Sun") as DirectionalLight3D, str(area.get("kind", "outdoor")), area_id)
+	TownLook.apply(light.get_node("WorldEnvironment") as WorldEnvironment, light.get_node("Sun") as DirectionalLight3D, str(area.get("kind", "outdoor")))
 	var cam := Camera3D.new()
 	cam.fov = 50
 	cam.far = 600

@@ -17,61 +17,98 @@ def recipe(name, cat, size, desc, metal=0.0, **extra):
 def wobble(n, seed, s=60, amt=1.0): return fnoise(n, seed, s) * amt
 
 # ---------------- GROUND ----------------
-@recipe("grass", "Ground", 1024, "Meadow grass, the main ground of the open world. Repeats every 2 m.")
+@recipe("grass", "Ground", 1024, "Meadow grass, the main ground of the open world: thousands of single blades over soil, some dry. Repeats every 2 m.")
 def _(n):
-    big = fnoise(n, 1, 260); mid = fnoise(n, 2, 50); fine = fnoise(n, 3, 3, 1.4)
-    blades = fnoise(n, 4, 2.5, 2.0, aniso=(1.0, 0.35))
-    t = norm01(big * 0.8 + mid * 0.5 + blades * 0.25)
-    col = ramp(t, [(0, "#3F8A2E"), (0.45, "#6DB33F"), (0.8, "#8CC94F"), (1, "#A6D964")])
-    warm = norm01(fnoise(n, 5, 180)) ; col = lerp(col, col * hexc("#E8E070") * 1.15, (warm > 0.78) * 0.35)
-    h = blades * 0.6 + fine * 0.4 + mid * 0.3
-    col = shade(col, 0.9 + 0.12 * norm01(blades))
-    return col, h, 0.92 - 0.06 * norm01(blades)
+    r = rng(101); k = n / 1024
+    soil = ramp(norm01(fnoise(n, 102, 40)), [(0, "#3B3220"), (1, "#5A4A2E")])
+    cv = Canvas(n, soil, fnoise(n, 103, 30) * 0.05)
+    patch = norm01(fnoise(n, 104, 220))           # big lighter/darker patches
+    dry = norm01(fnoise(n, 105, 120))
+    greens = [hexc(c) for c in ("#3E5F22", "#4D7228", "#5C8230", "#6E9136", "#7F9C3E")]
+    for layer, (count, L, W, hb, ht) in enumerate([(30000, 14, 3.2, 0.0, 0.5), (26000, 22, 3.6, 0.2, 0.9), (12000, 30, 4.0, 0.4, 1.3)]):
+        for i in range(int(count * k * k)):
+            x, y = r.random() * n, r.random() * n
+            p = patch[int(y) % n, int(x) % n]
+            g = greens[min(4, int(r.random() * 3 + p * 2.2 + layer * 0.5))]
+            base = jitter_col(r, g * 0.55, 0.12)
+            tip = jitter_col(r, g * (1.05 + 0.15 * layer), 0.12)
+            if r.random() < 0.06 + 0.12 * (dry[int(y) % n, int(x) % n] > 0.8):
+                tip = jitter_col(r, hexc("#A89A5A"), 0.1); base = tip * 0.7
+            cv.blade(x, y, r.random() * 2 * np.pi, L * k * (0.6 + r.random() * 0.8), W * k, hb, ht + r.random() * 0.3, base, tip, rough=0.72)
+    col = cv.col * (0.92 + 0.16 * patch)[..., None]
+    return col, cv.h * 1.6, cv.rough
 
 @recipe("grass_lush", "Ground", 1024, "Deeper green grass with clover and tiny flowers, for valleys and gardens.")
 def _(n):
     col, h, rgh = R["grass"]["fn"](n)
-    col = lerp(col, col * hexc("#4FA34A") * 1.3, 0.35)
-    f1, f2, cid = voronoi(n, 900, 11)
-    pick = cell_values(cid, 900, 12)
-    dot = np.clip(1 - f1 / 3.2, 0, 1) ** 0.7
-    for lo, hi, c in [(0, 0.035, "#FFD75A"), (0.035, 0.06, "#F8F4EC"), (0.06, 0.075, "#F28AB2"), (0.075, 0.085, "#7FB8F0")]:
-        m = ((pick >= lo) & (pick < hi)) * dot
-        col = lerp(col, np.broadcast_to(hexc(c), col.shape), m)
-        h = h + m * 1.5
-    return col, h, rgh
+    col = col * hexc("#D6F0CC")[None, None, :]
+    r = rng(111); cv = Canvas(n, col, h); cv.rough = rgh.copy()
+    for i in range(int(900 * (n / 1024) ** 2)):  # clover leaves: three little round leaves
+        x, y = r.random() * n, r.random() * n
+        c = jitter_col(r, hexc("#4E7A2C"), 0.1)
+        for j in range(3):
+            a = r.random() * 0.4 + j * 2.1
+            cv.blob(x + np.cos(a) * 4, y + np.sin(a) * 4, 4.2, 3.4, a, 1.7, c, rough=0.6)
+    for i in range(int(260 * (n / 1024) ** 2)):  # small flowers
+        x, y = r.random() * n, r.random() * n
+        c = hexc(["#F4D35E", "#F1EEE4", "#E79AB8", "#9DB8E6"][int(r.random() * 4)])
+        for j in range(5):
+            a = j * 1.2566 + r.random() * 0.2
+            cv.blob(x + np.cos(a) * 2.6, y + np.sin(a) * 2.6, 2.4, 1.6, a, 2.0, jitter_col(r, c, 0.05), rough=0.6)
+        cv.blob(x, y, 1.3, 1.3, 0, 2.1, hexc("#E0A030"))
+    return cv.col, cv.h, cv.rough
 
-@recipe("dirt", "Ground", 1024, "Bare soil for fields edges, digging spots and forest paths.")
+def _soil(n, seed, dark, light, grit_count, pebble_count, pebble_cols, pebble_size=(3, 9)):
+    r = rng(seed); k = n / 1024
+    big = fnoise(n, seed + 1, 220); mid = fnoise(n, seed + 2, 28); fine = fnoise(n, seed + 3, 2.0)
+    t = norm01(big * 0.6 + mid * 0.5 + fine * 0.25)
+    cv = Canvas(n, ramp(t, [(0, dark), (1, light)]), mid * 0.12 + fine * 0.05)
+    cv.rough[:] = 0.93
+    # cracks where the soil dried
+    f1, f2, cid = voronoi(n, int(90 * k * k), seed + 4)
+    crack = np.clip(1 - (f2 - f1) / (1.6 * k), 0, 1) * norm01(fnoise(n, seed + 5, 90)) ** 3
+    crack = blur(crack, 0.7)
+    cv.col *= (1 - crack * 0.3)[..., None]; cv.h -= crack * 0.25
+    for i in range(int(grit_count * k * k)):
+        x, y = r.random() * n, r.random() * n
+        s = (0.8 + r.random() * 1.6) * k
+        cv.blob(x, y, s, s * (0.7 + r.random() * 0.3), r.random() * 6.3, 0.25, jitter_col(r, ramp(np.array(r.random()), [(0, dark), (1, light)]) * 1.1, 0.15), rough=0.9)
+    for i in range(int(pebble_count * k * k)):
+        x, y = r.random() * n, r.random() * n
+        s = (pebble_size[0] + r.random() ** 2 * (pebble_size[1] - pebble_size[0])) * k
+        c = jitter_col(r, hexc(pebble_cols[int(r.random() * len(pebble_cols))]), 0.12)
+        cv.blob(x, y, s, s * (0.6 + r.random() * 0.35), r.random() * 6.3, 0.4 + s / (6 * k), c, rough=0.6 + r.random() * 0.2, dome=0.6, edge=1.6)
+    return cv
+
+@recipe("dirt", "Ground", 1024, "Bare soil with pebbles and dry cracks, for field edges, digging spots and forest paths.")
 def _(n):
-    big = fnoise(n, 21, 200); mid = fnoise(n, 22, 30); fine = fnoise(n, 23, 2.5)
-    f1, f2, cid = voronoi(n, 500, 24)
-    pebble = np.clip(1 - f1 / 6, 0, 1) * (cell_values(cid, 500, 25) > 0.7)
-    t = norm01(big * 0.7 + mid * 0.5 + fine * 0.2)
-    col = ramp(t, [(0, "#6B4A30"), (0.5, "#8E6643"), (1, "#B08559")])
-    col = lerp(col, np.broadcast_to(hexc("#A49A8C"), col.shape), pebble * 0.85)
-    h = mid * 0.5 + fine * 0.3 + pebble * 2.5
-    return col, h, 0.95
+    cv = _soil(n, 21, "#4A3524", "#76573B", 9000, 700, ["#7A6E62", "#8A7E70", "#625a50", "#806650"])
+    return cv.col, cv.h, cv.rough
 
-@recipe("path", "Ground", 1024, "Packed earth road, worn smooth by travellers.")
+@recipe("path", "Ground", 1024, "Packed earth road with worked-in gravel, worn smooth by travellers.")
 def _(n):
-    big = fnoise(n, 31, 240); mid = fnoise(n, 32, 40); fine = fnoise(n, 33, 2)
-    f1, f2, cid = voronoi(n, 700, 34)
-    grit = np.clip(1 - f1 / 3.5, 0, 1) * (cell_values(cid, 700, 35) > 0.55)
-    t = norm01(big * 0.6 + mid * 0.6)
-    col = ramp(t, [(0, "#A88458"), (0.5, "#C9A574"), (1, "#DCBF8E")])
-    col = lerp(col, col * 0.82, grit * 0.6)
-    h = mid * 0.3 + fine * 0.15 + grit * 1.2
-    return col, h, 0.9
+    cv = _soil(n, 31, "#86684A", "#AD8F6C", 14000, 2600, ["#A89E8E", "#8E8476", "#B4A890", "#7E7466", "#947A5E"], (2, 6))
+    wear = norm01(fnoise(n, 36, 160))                  # smoother, lighter where feet go
+    cv.col = cv.col * (0.94 + 0.1 * wear)[..., None]
+    return cv.col, cv.h * (1.1 - 0.4 * wear), cv.rough
 
-@recipe("sand", "Ground", 1024, "Soft beach and riverbank sand with gentle wind ripples.")
+@recipe("sand", "Ground", 1024, "Soft beach and riverbank sand with gentle wind ripples, grains and the odd shell.")
 def _(n):
     w = fnoise(n, 41, 120) * 0.08
-    rip = periodic_lines(n, 28, 0, warp=w + fnoise(n, 42, 300) * 0.04)
-    fine = fnoise(n, 43, 1.5)
-    t = norm01(fnoise(n, 44, 220) * 0.6 + rip * 0.4)
-    col = ramp(t, [(0, "#D9BF88"), (0.6, "#E8D3A0"), (1, "#F3E4BC")])
-    col = shade(col, 0.95 + 0.05 * norm01(fine))
-    return col, rip * 0.6 + fine * 0.08, 0.93
+    rip = periodic_lines(n, 22, 0, warp=w + fnoise(n, 42, 300) * 0.05)
+    t = norm01(fnoise(n, 44, 220) * 0.6 + rip * 0.3 + fnoise(n, 45, 1.2) * 0.25)
+    cv = Canvas(n, ramp(t, [(0, "#C9AE7C"), (0.6, "#DCC596"), (1, "#EADBB4")]), rip * 0.5)
+    cv.rough[:] = 0.95
+    r = rng(46)
+    for i in range(int(16000 * (n / 1024) ** 2)):
+        x, y = r.random() * n, r.random() * n
+        s = 0.7 + r.random() * 1.1
+        c = hexc(["#B39A70", "#F2E8D0", "#8E8070", "#D8C090"][int(r.random() * 4)])
+        cv.blob(x, y, s, s, 0, 0.35, jitter_col(r, c, 0.1), rough=0.8)
+    for i in range(int(60 * (n / 1024) ** 2)):
+        x, y = r.random() * n, r.random() * n
+        cv.blob(x, y, 5 + r.random() * 4, 3 + r.random() * 2, r.random() * 6.3, 1.0, jitter_col(r, hexc("#EDE2D0"), 0.08), rough=0.5)
+    return cv.col, cv.h, cv.rough
 
 @recipe("mud", "Ground", 1024, "Wet mud by rivers and swamps, shiny in the dips.")
 def _(n):
@@ -91,18 +128,29 @@ def _(n):
     col = ramp(norm01(h), [(0, "#4C321F"), (0.5, "#6E4A2E"), (1, "#8E6440")])
     return col, h, 0.95
 
-@recipe("forest_floor", "Ground", 1024, "Shady woodland floor with fallen leaves, needles and moss.")
+@recipe("forest_floor", "Ground", 1024, "Shady woodland floor: fallen leaves, pine needles, twigs and moss over dark soil.")
 def _(n):
-    base = fnoise(n, 71, 160)
-    col = ramp(norm01(base), [(0, "#4B3A26"), (0.5, "#6B5236"), (1, "#5E7A35")])
-    h = fnoise(n, 72, 20) * 0.3
-    f1, f2, cid = voronoi(n, 1400, 73)
-    v = cell_values(cid, 1400, 74)
-    leaf = np.clip(1 - f1 / 9, 0, 1) ** 0.6 * (v > 0.35)
-    lc = ramp(cell_values(cid, 1400, 75), [(0, "#A8642E"), (0.4, "#C98A3A"), (0.7, "#8E5A2A"), (1, "#7C8F3A")])
-    col = lerp(col, lc, leaf * 0.9)
-    h = h + leaf * (0.8 + v)
-    return col, h, 0.85
+    r = rng(71); k = n / 1024
+    base = norm01(fnoise(n, 72, 60))
+    cv = Canvas(n, ramp(base, [(0, "#2F2418"), (1, "#4A3A26")]), fnoise(n, 76, 20) * 0.1)
+    moss = norm01(fnoise(n, 73, 140)) > 0.62
+    mossc = ramp(norm01(fnoise(n, 74, 8)), [(0, "#2E4018"), (1, "#4E6226")])
+    cv.col = np.where(moss[..., None], mossc, cv.col); cv.h += moss * (0.3 + 0.1 * fnoise(n, 75, 3))
+    leafcols = ["#7A4A22", "#9A5E28", "#B07A34", "#6A4426", "#8A6A30", "#5E4A2A"]
+    for i in range(int(2600 * k * k)):  # needles
+        x, y = r.random() * n, r.random() * n
+        c = jitter_col(r, hexc("#7A5A34"), 0.2)
+        cv.blade(x, y, r.random() * 6.3, (14 + r.random() * 10) * k, 1.4 * k, 0.5, 0.6, c, c * 1.1, rough=0.7)
+    for i in range(int(2200 * k * k)):  # leaves
+        x, y = r.random() * n, r.random() * n
+        s = (9 + r.random() * 9) * k
+        c = jitter_col(r, hexc(leafcols[int(r.random() * len(leafcols))]), 0.15)
+        cv.blob(x, y, s, s * 0.5, r.random() * 6.3, 0.8 + r.random() * 0.6, c, rough=0.75, dome=0.3, edge=0.6)
+    for i in range(int(70 * k * k)):  # twigs
+        x, y = r.random() * n, r.random() * n
+        c = jitter_col(r, hexc("#4A3A2A"), 0.15)
+        cv.blade(x, y, r.random() * 6.3, (40 + r.random() * 50) * k, 4.0 * k, 1.6, 1.5, c, c * 1.2, rough=0.8)
+    return cv.col, cv.h, cv.rough
 
 @recipe("snow", "Ground", 1024, "Fresh snow for mountain tops, soft and slightly blue in the shade.")
 def _(n):
