@@ -61,7 +61,7 @@ After the Oath, each trainer from the [[Emberhall Training Ground]] can be found
 | Quest | Giver | What you do | Skills | What it reveals |
 |---|---|---|---|---|
 | Warm Rock | Miner Greta | Mine deep in the Crystal Cave and test the rock's warmth. | Mining | It's colder than when Greta was a girl. |
-| Goblin Songs | A goblin elder | Trade food to learn the goblins' song. | Cooking, Trading | It's a Tender song. |
+| Goblin Songs | A goblin elder | Trade food to learn the goblins' song. | Cooking, Trading | It's the [[The Cinder Creed|Cinder Creed]]'s three tenets, set to music. |
 | Flint's Books | Warden Flint | Do Flint's accounts. | Trading | Far more ember goes to the Emberhall than it could ever use. |
 | The Cold Climber | A frozen body | Find a frozen climber's journal. | Exploring, Alchemy | The land is going cold from the edges in. |
 
@@ -80,7 +80,7 @@ After the Oath, each trainer from the [[Emberhall Training Ground]] can be found
 |---|---|---|---|---|
 | The King's Road | [[Tamsin]] | Follow Aldmera's old road to a broken milestone. | Exploring | Where the capital stood. |
 | Aldemar's Statue | Archmage Rowan | Dig out a statue of Aldemar XVIII holding a glowing crown. | Foraging, Mining | The Ember Crown was real. |
-| Ashbound Hearth | Sable | Build a hearth that burns without a shrine. | Woodcutting, Handicraft | The Ashbound live the Tender way. |
+| Ashbound Hearth | Sable | Build a hearth that burns without a shrine. | Woodcutting, Handicraft | The Ashbound live by the [[The Cinder Creed|Cinder Creed]]. |
 | Tilda's Cairns | A Barrens nomad | Follow Tilda Ashwalker's stone piles. | Exploring, Hunting | Her last cairn says "Don't go down the stair." |
 
 ## Frostfell and the endgame (levels 60+)

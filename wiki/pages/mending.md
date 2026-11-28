@@ -9,7 +9,7 @@ summary: Repeatable quests in every region, at every level, to fight the Witheri
 ## What players do
 
 - Clear Blighted beasts from the withering lands.
-- Plant [[The Tenders|Tender]] gardens and tend them.
+- Plant Creed gardens the [[The Cinder Creed|Cinder Creed]] way (ash dug back in, a strip left to rest) and tend them.
 - Break [[The Withering]]'s hold on a ruin, a grove or a stretch of shore.
 - Each region has its own kind: cutting back the vines in [[The Tangle]], clearing the fog in [[Blackfen]], shoring up villages against the tides on [[Saltmere Coast]], and so on.
 

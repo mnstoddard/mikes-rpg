@@ -5,6 +5,13 @@ bottom of Settings, and every 🐞 report records which version it came from. Th
 in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
 
+## 0.32 · 28 November 2026 · The Cinder Creed
+
+- Story: the old way of life is now the Cinder Creed, a philosophy rather than a people: "Give the land more than you take." Book 1 of the Four Books (Aldmera, the Old Kingdom) names it, and gives its first rule, carved over old doorways, instead of the old Tenders line.
+- Wiki: new Cinder Creed page (its three tenets, how people lived it, its history, and how it ties to the Withering, Vale, the Ashbound and the Ember Seed). The Tenders page is gone (old links still find the Creed), and the Aldmera, ember, Greyspine, Mending, Ashbound, Odo, Ember Seed, History and Names pages use the Creed.
+- Wiki: Wick's story has a new arc. He grew up in a Creed family, lost his way in the Circle, went along with Vale for centuries, and came back to his roots when his own land began to wither. That is what led him to the truth about the Ceremony and the Sundering War.
+- Nothing else changes in how the web game or the app plays.
+
 ## 0.31 · 28 November 2026 · Lifelike creatures in the Emberfall app
 
 - Emberfall app (Godot): all 20 creatures are remodelled to look like real animals, a little stylised so they sit next to the lifelike people. No more round cartoon heads and big eyes: real proportions, small lifelike eyes with a proper iris and pupil, and fur, feather and hair streaks in their coats.
