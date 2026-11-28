@@ -16,5 +16,3 @@ Aldmera built everywhere. Its roads, towers, bridges and towns stood all across 
 It fell during the forty years of the Emberfall. People today remember it as a golden age.
 
 Aldmeran coins dug up in the Barrens show a seed under a crown: the first hint of the [[Ember Seed]].
-
-The game's books still call it "the Old Kingdom". That name will change in Mike's next game update.
