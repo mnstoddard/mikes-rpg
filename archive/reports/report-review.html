@@ -1,0 +1,381 @@
+<title>Report Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Layout: a sticky filter bar over a grid of report cards; a card opens a review sheet with the decision buttons and notes. */
+  :root {
+    --bg: #f3efe6; --panel: #fffdf8; --line: #d9cfbb; --fg: #2a241a; --dim: #786c57;
+    --accent: #a0661c; --bug: #b8432f; --idea: #2f6f8a;
+    --go: #2f7d45; --wait: #b07a12; --no: #8c3a3a; --shade: rgba(30, 24, 14, .55);
+    --display: "Space Grotesk", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #19150f; --panel: #241e16; --line: #4a3f2f; --fg: #f1e7d2; --dim: #b3a487;
+    --accent: #e0a24a; --bug: #e0705a; --idea: #5fb1d1; --go: #5cbf75; --wait: #e0b04a; --no: #d47878; --shade: rgba(0,0,0,.7); color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #19150f; --panel: #241e16; --line: #4a3f2f; --fg: #f1e7d2; --dim: #b3a487;
+    --accent: #e0a24a; --bug: #e0705a; --idea: #5fb1d1; --go: #5cbf75; --wait: #e0b04a; --no: #d47878; --shade: rgba(0,0,0,.7); color-scheme: dark }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
+  button, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, textarea:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header .wrap { padding-block: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .titlerow { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font: 600 22px/1.2 var(--display); margin: 0; text-wrap: balance; }
+  .sub { color: var(--dim); font-size: 13px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+  .seg button { border: 0; background: none; padding: 6px 11px; font-size: 14px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--fg); color: var(--bg); }
+  .n { opacity: .7; font-size: 12px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  main .wrap { padding-block: 18px 48px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-align: left; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+  .card:hover { border-color: var(--accent); }
+  .thumb { aspect-ratio: 16 / 9; max-width: 100%; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 13px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cbody { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--dim); }
+  .pill { font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; }
+  .pill.bug { color: var(--bug); } .pill.idea { color: var(--idea); }
+  .pill.implement { color: var(--go); } .pill.defer { color: var(--wait); } .pill.reject { color: var(--no); }
+  .when { margin-left: auto; }
+  .note { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mynote { font-size: 13px; color: var(--dim); font-style: italic; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .views { margin-left: auto; }
+  .pill.fixed { color: var(--go); background: color-mix(in srgb, var(--go) 14%, transparent); }
+  #updates { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+  .upd { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .upd.current { border-color: var(--accent); }
+  .upd h2 { margin: 0; font: 600 20px/1.25 var(--display); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .upd .ver { color: var(--accent); }
+  .upd .date { color: var(--dim); font: 400 13px var(--body); }
+  .upd ul { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .upd li { overflow-wrap: anywhere; }
+  .chips { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: 6px; vertical-align: middle; }
+  .chip { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 1px 9px 1px 3px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+  .chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+  .chip:hover { border-color: var(--accent); }
+  .now { font: 600 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--dim); padding: 56px 16px; }
+  .empty b { display: block; color: var(--fg); font: 600 17px var(--display); margin-bottom: 4px; }
+
+  #sheet { position: fixed; inset: 0; z-index: 20; background: var(--shade); overflow: auto; padding: calc(env(safe-area-inset-top, 0px) + 24px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px)); }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; max-width: 1100px; margin: 0 auto; overflow: hidden; }
+  .bhead { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .bhead h2 { margin: 0 auto 0 0; font: 600 17px var(--display); display: flex; gap: 8px; align-items: center; }
+  .ghost { background: none; border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; }
+  .ghost:disabled { opacity: .4; cursor: default; }
+  .bmain { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .shot { background: #000; display: flex; align-items: center; justify-content: center; min-height: 180px; }
+  .shot img { width: 100%; display: block; }
+  .shot span { color: #9a8f7a; padding: 40px; }
+  .shotlink { color: #f1e7d2; padding: 48px 24px; text-align: center; font: 600 17px var(--display); display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .shotlink small { font: 400 13px var(--body); color: #b3a487; }
+  .side { padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .bignote { font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+  dt { color: var(--dim); } dd { margin: 0; overflow-wrap: anywhere; }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
+  .errs { margin: 0; padding-left: 18px; font: 12px/1.4 ui-monospace, monospace; color: var(--bug); }
+  .decide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .decide button { border: 1.5px solid var(--line); background: none; border-radius: 9px; padding: 9px 6px; font-weight: 600; font-size: 14px; }
+  .decide button[data-d="implement"].on { background: var(--go); border-color: var(--go); color: var(--panel); }
+  .decide button[data-d="defer"].on { background: var(--wait); border-color: var(--wait); color: var(--panel); }
+  .decide button[data-d="reject"].on { background: var(--no); border-color: var(--no); color: var(--panel); }
+  textarea { width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); }
+  .saved { font-size: 12px; color: var(--dim); min-height: 1.2em; }
+  .keys { font-size: 12px; color: var(--dim); padding: 8px 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .bmain { grid-template-columns: 1fr; }
+    #sheet { padding: env(safe-area-inset-top, 0px) 0 0; }
+    .box { border-radius: 0; border: 0; min-height: 100%; }
+    .keys { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } }
+</style>
+
+<header><div class="wrap">
+  <div class="titlerow"><h1>Report Review</h1><span class="sub" id="sub">Bug reports and change ideas sent from the 🐞 button in Mike's RPG</span>
+    <div class="seg views" id="fView" role="group" aria-label="View"><button data-v="reports">Reports</button><button data-v="updates">Updates</button></div></div>
+  <div class="filters" id="filters">
+    <div class="seg" id="fDecision" role="group" aria-label="Decision">
+      <button data-v="todo">To review</button><button data-v="implement">Next update</button><button data-v="fixed">Fixed</button><button data-v="defer">Deferred</button><button data-v="reject">Rejected</button><button data-v="all">All</button>
+    </div>
+    <div class="seg" id="fKind" role="group" aria-label="Type">
+      <button data-v="all">Bugs and ideas</button><button data-v="bug">Bugs</button><button data-v="idea">Change ideas</button>
+    </div>
+    <div class="seg" id="fSite" role="group" aria-label="Game" hidden>
+      <button data-v="all">Both games</button><button data-v="main">2D game</button><button data-v="3d">3D preview</button>
+    </div>
+  </div>
+</div></header>
+<main><div class="wrap"><div id="updates" hidden></div><div id="grid"><div class="empty"><b>Loading reports…</b>Reports from the game appear here once Claude loads them.</div></div></div></main>
+
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="box">
+    <div class="bhead">
+      <h2 id="sTitle"></h2>
+      <button class="ghost" id="sPrev">← Prev</button>
+      <button class="ghost" id="sNext">Next →</button>
+      <button class="ghost" id="sClose" aria-label="Close">✕</button>
+    </div>
+    <div class="bmain">
+      <div class="shot" id="sShot"></div>
+      <div class="side">
+        <p class="bignote" id="sNote"></p>
+        <div>
+          <p class="label">Your decision</p>
+          <div class="decide" id="sDecide">
+            <button data-d="implement">Next update</button><button data-d="defer">Defer</button><button data-d="reject">Reject</button>
+          </div>
+        </div>
+        <div>
+          <p class="label"><label for="sMy">Your notes for Claude</label></p>
+          <textarea id="sMy" placeholder="How you want it fixed, what to change, why you're deferring it…"></textarea>
+          <div class="saved" id="sSaved"></div>
+        </div>
+        <dl id="sFacts"></dl>
+        <div id="sErrs"></div>
+      </div>
+    </div>
+    <div class="keys">← → previous / next · 1 Next update · 2 Defer · 3 Reject · Esc close</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const safeUrl = (u) => typeof u === "string" && (u.startsWith("https://") || u.startsWith("/_blob/")) ? u : "";
+const DECISION = { implement: "Next update", defer: "Deferred", reject: "Rejected" };
+const SITE = { main: "2D game", "3d": "3D preview" };
+
+let reports = [];   // from Claude: reports/<site>-<id>
+let reviews = {};   // Mike's decisions: reviews/<same key>
+let shown = [];
+let openKey = null;
+let saveReview = null;
+let updates = []; // version history from Claude: updates/<version>
+let view = location.hash === "#updates" ? "updates" : "reports";
+let f = { decision: "todo", kind: "all", site: "all" };
+try { f = Object.assign(f, JSON.parse(localStorage.getItem("reviewFilters") || "{}")); } catch {}
+const keepFilters = () => { try { localStorage.setItem("reviewFilters", JSON.stringify(f)); } catch {} };
+
+const decisionOf = (r) => r.fixedIn ? "fixed" : (reviews[r.key] && reviews[r.key].decision) || "todo";
+function ago(iso) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (!(s >= 0)) return "";
+  if (s < 3600) return Math.max(1, Math.floor(s / 60)) + " min ago";
+  if (s < 86400) return Math.floor(s / 3600) + " h ago";
+  if (s < 86400 * 30) return Math.floor(s / 86400) + " d ago";
+  return new Date(iso).toLocaleDateString();
+}
+
+function render() {
+  mark("fView", view, {});
+  $("filters").hidden = view !== "reports";
+  $("updates").hidden = view !== "updates";
+  $("grid").hidden = view !== "reports";
+  if (view === "updates") return renderUpdates();
+  const sites = new Set(reports.map((r) => r.site));
+  $("fSite").hidden = sites.size < 2;
+  const bySite = reports.filter((r) => f.site === "all" || r.site === f.site);
+  const byKind = bySite.filter((r) => f.kind === "all" || r.kind === f.kind);
+  shown = byKind.filter((r) => f.decision === "all" || decisionOf(r) === f.decision)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+
+  const cnt = (list, pred) => list.filter(pred).length;
+  mark("fDecision", f.decision, { todo: cnt(byKind, (r) => decisionOf(r) === "todo"), implement: cnt(byKind, (r) => decisionOf(r) === "implement"), fixed: cnt(byKind, (r) => decisionOf(r) === "fixed"), defer: cnt(byKind, (r) => decisionOf(r) === "defer"), reject: cnt(byKind, (r) => decisionOf(r) === "reject"), all: byKind.length });
+  mark("fKind", f.kind, { all: bySite.length, bug: cnt(bySite, (r) => r.kind === "bug"), idea: cnt(bySite, (r) => r.kind === "idea") });
+  mark("fSite", f.site, { all: reports.length, main: cnt(reports, (r) => r.site === "main"), "3d": cnt(reports, (r) => r.site === "3d") });
+
+  const grid = $("grid");
+  if (!shown.length) {
+    grid.innerHTML = reports.length
+      ? '<div class="empty"><b>' + (f.decision === "todo" ? "All caught up" : "Nothing here") + '</b>' + (f.decision === "todo" ? "Every report has a decision. Ask Claude to build the Next update ones." : "No reports match these filters.") + '</div>'
+      : '<div class="empty"><b>No reports loaded yet</b>Ask Claude to load the latest reports from the game.</div>';
+    return;
+  }
+  grid.innerHTML = shown.map((r) => {
+    const d = decisionOf(r), rv = reviews[r.key] || {};
+    const shot = safeUrl(r.shot);
+    return '<button class="card" data-key="' + esc(r.key) + '">'
+      + '<div class="thumb">' + (shot ? '<img loading="lazy" alt="" src="' + esc(shot) + '">' : r.shotLink ? "Screenshot on the game site" : "No screenshot") + '</div>'
+      + '<div class="cbody"><div class="row"><span class="pill ' + esc(r.kind) + '">' + (r.kind === "idea" ? "Idea" : "Bug") + '</span>'
+      + (r.fixedIn ? '<span class="pill fixed">Fixed in ' + esc(r.fixedIn) + '</span>' : d !== "todo" ? '<span class="pill ' + d + '">' + DECISION[d] + '</span>' : "")
+      + '<span>#' + esc(r.id) + (sites.size > 1 ? " · " + esc(SITE[r.site] || r.site) : "") + '</span>'
+      + '<span class="when">' + esc(ago(r.createdAt)) + '</span></div>'
+      + '<p class="note">' + esc(r.note || "(no note)") + '</p>'
+      + (rv.note ? '<div class="mynote">You: ' + esc(rv.note) + '</div>' : "")
+      + '<div class="row">' + esc([r.username || "Not logged in", r.where].filter(Boolean).join(" · ")) + '</div>'
+      + '</div></button>';
+  }).join("");
+}
+function mark(id, value, counts) {
+  for (const b of $(id).querySelectorAll("button")) {
+    b.classList.toggle("on", b.dataset.v === value);
+    let n = b.querySelector(".n");
+    if (!(b.dataset.v in counts)) { if (n) n.remove(); continue; }
+    if (!n) { n = document.createElement("span"); n.className = "n"; b.appendChild(n); }
+    n.textContent = counts[b.dataset.v];
+  }
+}
+function renderUpdates() {
+  const box = $("updates");
+  if (!updates.length) { box.innerHTML = '<div class="empty"><b>No updates yet</b>Each game update and what it fixed will be listed here.</div>'; return; }
+  const list = updates.slice().sort((a, b) => (b.order || 0) - (a.order || 0));
+  box.innerHTML = list.map((u, i) => '<section class="upd' + (i === 0 ? " current" : "") + '">'
+    + (i === 0 ? '<div class="now">Live in the game now</div>' : "")
+    + '<h2><span class="ver">Version ' + esc(u.version) + '</span>' + esc(u.title || "") + '<span class="date">' + esc(u.date ? new Date(u.date + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "") + '</span></h2>'
+    + '<ul>' + (Array.isArray(u.changes) ? u.changes : []).map((c) => {
+        const keys = Array.isArray(c.reports) ? c.reports : [];
+        const chips = keys.map((k) => {
+          const r = reports.find((x) => x.key === k);
+          const shot = r && safeUrl(r.shot);
+          return '<button class="chip" data-key="' + esc(k) + '">' + (shot ? '<img alt="" src="' + esc(shot) + '">' : "") + '#' + esc(r ? r.id : k) + '</button>';
+        }).join("");
+        return '<li>' + esc(c.text) + (chips ? '<span class="chips">' + chips + '</span>' : "") + '</li>';
+      }).join("") + '</ul></section>').join("");
+}
+$("updates").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) open(c.dataset.key); });
+$("fView").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = b.dataset.v;
+  try { history.replaceState(null, "", view === "updates" ? "#updates" : location.pathname + location.search); } catch {}
+  render();
+});
+window.addEventListener("hashchange", () => { const v = location.hash === "#updates" ? "updates" : "reports"; if (v !== view) { view = v; render(); } });
+for (const [id, key] of [["fDecision", "decision"], ["fKind", "kind"], ["fSite", "site"]]) {
+  $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; f[key] = b.dataset.v; keepFilters(); render(); });
+}
+$("grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) open(c.dataset.key); });
+
+// ---- Review sheet ----
+function open(key) {
+  const r = reports.find((x) => x.key === key);
+  if (!r) return;
+  flushNote();
+  openKey = key;
+  $("sheet").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("sTitle").innerHTML = '<span class="pill ' + esc(r.kind) + '">' + (r.kind === "idea" ? "Change idea" : "Bug") + '</span> #' + esc(r.id);
+  const shot = safeUrl(r.shot);
+  const link = safeUrl(r.shotLink);
+  $("sShot").innerHTML = shot ? '<img alt="Screenshot from the game" src="' + esc(shot) + '">'
+    : link ? '<a class="shotlink" href="' + esc(link) + '" target="_blank" rel="noopener">Open the screenshot \u2197<small>It opens on the game site. Sign in with any name and the admin password.</small></a>'
+    : "<span>No screenshot with this one</span>";
+  $("sNote").textContent = r.note || "(no note)";
+  const facts = [["Fixed in", r.fixedIn ? "Version " + r.fixedIn : ""], ["Sent", r.createdAt ? new Date(r.createdAt).toLocaleString() : ""], ["Game", SITE[r.site] || r.site], ["Player", r.username || "Not logged in"], ["Where", r.where], ["Doing", r.doing], ["Open panel", r.panel], ["Screen", r.screen], ["Browser", r.browser]]
+    .filter(([, v]) => v);
+  $("sFacts").innerHTML = facts.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
+  const errs = Array.isArray(r.errors) ? r.errors : [];
+  $("sErrs").innerHTML = errs.length ? '<p class="label">Errors just before</p><ul class="errs">' + errs.map((e) => "<li>" + esc(e) + "</li>").join("") + "</ul>" : "";
+  const rv = reviews[key] || {};
+  $("sMy").value = rv.note || "";
+  $("sSaved").textContent = rv.updatedAt ? "Saved " + ago(rv.updatedAt) : "";
+  paintDecision();
+  const at = shown.findIndex((x) => x.key === key);
+  $("sPrev").disabled = at <= 0;
+  $("sNext").disabled = at < 0 || at >= shown.length - 1;
+}
+function paintDecision() {
+  const d = (reviews[openKey] || {}).decision;
+  for (const b of $("sDecide").querySelectorAll("button")) b.classList.toggle("on", b.dataset.d === d);
+}
+function close() {
+  flushNote();
+  openKey = null;
+  $("sheet").hidden = true;
+  document.body.style.overflow = "";
+}
+function step(dir) {
+  const at = shown.findIndex((x) => x.key === openKey);
+  if (at >= 0 && shown[at + dir]) open(shown[at + dir].key);
+}
+
+async function write(key, patch) {
+  const next = Object.assign({ decision: null, note: "" }, reviews[key], patch, { updatedAt: new Date().toISOString() });
+  reviews[key] = next;
+  if (key === openKey) $("sSaved").textContent = "Saving…";
+  if (!saveReview) { if (key === openKey) $("sSaved").textContent = "Can't save here. Open this page in Claude to save decisions."; return; }
+  try {
+    await saveReview(key, next);
+    if (key === openKey) $("sSaved").textContent = "Saved";
+  } catch (err) {
+    if (key === openKey) $("sSaved").textContent = "Couldn't save: " + (err && err.message || "try again");
+  }
+}
+$("sDecide").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !openKey) return;
+  decide(b.dataset.d);
+});
+function decide(d) {
+  const key = openKey;
+  const cur = (reviews[key] || {}).decision;
+  write(key, { decision: cur === d ? null : d, note: $("sMy").value });
+  paintDecision();
+  // Stay on this report, but refresh the list behind it so the counts move.
+  const at = shown.findIndex((x) => x.key === key);
+  render();
+  if (!shown.some((x) => x.key === key)) shown.splice(Math.max(0, at), 0, reports.find((x) => x.key === key));
+}
+let noteTimer = null;
+$("sMy").addEventListener("input", () => { clearTimeout(noteTimer); $("sSaved").textContent = "Typing…"; noteTimer = setTimeout(flushNote, 900); });
+function flushNote() {
+  clearTimeout(noteTimer);
+  if (!openKey) return;
+  const v = $("sMy").value;
+  if (v !== ((reviews[openKey] || {}).note || "")) { write(openKey, { note: v }); render(); }
+}
+$("sPrev").onclick = () => step(-1);
+$("sNext").onclick = () => step(1);
+$("sClose").onclick = close;
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) close(); });
+document.addEventListener("keydown", (e) => {
+  if (!openKey || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Escape") return close();
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+  else if (e.key === "1") decide("implement");
+  else if (e.key === "2") decide("defer");
+  else if (e.key === "3") decide("reject");
+});
+
+// ---- Data ----
+render();
+(async () => {
+  const db = await window.claude?.use?.("db");
+  if (!db) {
+    $("grid").innerHTML = '<div class="empty"><b>Reports can’t load here</b>Open this page in Claude while signed in to see the reports.</div>';
+    return;
+  }
+  saveReview = (key, data) => db.doc("reviews/" + key).set(data);
+  const slow = setTimeout(() => { if (!reports.length) $("grid").innerHTML = '<div class="empty"><b>Still loading…</b>The reports are taking a while. Check your connection.</div>'; }, 10000);
+  db.collection("reports").onSnapshot((snap) => {
+    clearTimeout(slow);
+    reports = snap.docs.map((d) => Object.assign({}, d.data(), { key: d.id }));
+    const keep = openKey;
+    render();
+    if (keep) open(keep);
+  }, () => { clearTimeout(slow); $("grid").innerHTML = '<div class="empty"><b>Couldn’t load reports</b>Reload the page to try again.</div>'; });
+  db.collection("updates").onSnapshot((snap) => {
+    updates = snap.docs.map((d) => Object.assign({}, d.data(), { key: d.id }));
+    render();
+  });
+  db.collection("reviews").onSnapshot((snap) => {
+    for (const d of snap.docs) {
+      if (d.id === openKey && document.activeElement === $("sMy")) continue; // don't overwrite what's being typed
+      reviews[d.id] = d.data() || {};
+    }
+    render();
+    if (openKey) paintDecision();
+  });
+})();
+</script>

@@ -5,6 +5,11 @@ bottom of Settings, and every 🐞 report records which version it came from. Th
 in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
 
+## 0.33 · 28 November 2026 · Saving the project's files for the move
+
+- Files that only lived in the old Claude project are now saved in the archive folder: the Lifelike Heroes source and body models, the Story Map builder, the Report Review page and its screenshots, every sound and music candidate, and progress pictures. archive/README.md says what each one is, so the new Emberfall project can use them.
+- Nothing changes in the web game or the app.
+
 ## 0.32 · 28 November 2026 · The Cinder Creed
 
 - Story: the old way of life is now the Cinder Creed, a philosophy rather than a people: "Give the land more than you take." Book 1 of the Four Books (Aldmera, the Old Kingdom) names it, and gives its first rule, carved over old doorways, instead of the old Tenders line.
