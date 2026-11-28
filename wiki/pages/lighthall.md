@@ -27,6 +27,12 @@ The Emberhall stands on **Ember Hill**, a raised stone terrace with battlements 
 
 From outside it looks like a castle: round white towers with gold roofs at its four corners, two square gate towers hung with the Emberguard's red and gold banners either side of the entrance, and battlements along the tops of its walls. The front door is a pair of tall arched oak doors with gold bands and studs, in a carved stone arch; they swing open as you walk up. The north-east tower is the tallest, with a lit window at the top: that's your room.
 
+## In the Emberfall app (version 0.25)
+
+The app shows the Emberhall exactly as described above: white walls with battlements, four round corner towers with gold cone roofs (the north-east one tallest, with your lit window near the top), the two square gate towers with red and gold banners, the arched oak doors with gold bands and studs, and the glowing ring-of-fire mark over them. Its great roof is gold, and a small open turret on the ridge holds the Heart's flame, so you can see it burning from all over the city.
+
+Inside, the floor is polished white and grey marble, the walls are white with gold rails and cornices, and the four free-standing pillars of the great hall are marble columns with gold bands. The Heart Shrine's flame burns in a gold bowl on a round, stepped marble dais. The four braziers burn on iron tripods, gold candle lamps hang on the walls, the Ember Circle's statues are carved white figures on marble plinths with gold plaques (Wick's plinth stays empty), the library's bookcases are full of books, and embers drift up through the air of the great hall.
+
 ## Your room (version 0.22)
 
 A door in the north-east corner of the great hall climbs the tall tower to a round room at the top, the room every Emberborn is given: a bed, a bedside table, a shelf of books, a fire, a trunk, a round red rug, and an **enchanted chest**. Like every enchanted chest it opens the same storage as all the others, and you can buy more space in it.

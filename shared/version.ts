@@ -13,6 +13,18 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.25",
+    date: "2026-11-28",
+    title: "Emberhold and the Emberhall in the app",
+    changes: [
+      { text: "Emberfall app (Godot) only, the web game is unchanged: Emberhold is built properly now. Every house in the town plan has stone, timber-framed or plank walls, windows with frames, shutters and flower boxes, a front door, a pitched roof (red tiles, slate, dark tiles or thatch) and chimneys. Shops you can enter get a hanging sign, a lantern and barrels by the door." },
+      { text: "The Emberhall in the app looks like the castle the story describes: white walls with battlements, round corner towers with gold roofs (the north-east one tallest, with your lit window at the top), two gate towers hung with the Emberguard's red and gold banners, arched oak doors with gold bands, the glowing ring-of-fire mark over the door, and the Heart's flame burning on its spire for the whole city to see." },
+      { text: "Around town in the app: the bell tower, round towers and battlements on the city wall, a stone arch over each gate, the Glass River with moving water, stone banks and mooring posts, bridge walls, the Light the Way lanterns, the Extinguished statues in the garden, the Training Ground's crafting stations, and grass, flowers and bushes on every lawn." },
+      { text: "Inside the Emberhall in the app: a polished marble floor, white walls with gold trim, marble columns, the Heart Shrine on a round stepped dais with a real flame, burning braziers, gold wall lamps, the Ember Circle's white statues on their plinths, bookcases full of books in the library, and embers drifting up through the air." },
+      { text: "Bright, sunny light for Heartvale and Emberhold in the app, with soft shadows and a clear blue sky; warm lamplight indoors." },
+    ],
+  },
+  {
     version: "0.24",
     date: "2026-11-28",
     title: "The door for the Emberfall app",
