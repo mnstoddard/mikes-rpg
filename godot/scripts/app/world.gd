@@ -141,14 +141,11 @@ func _enter_area(a: Dictionary) -> void:
 		area_node.queue_free()
 	area_node = map.build_area(a) if not a.is_empty() else Node3D.new()
 	add_child(area_node)
-	# Indoors and caves: no sky, warm lamps; outdoors: the sun and sky.
-	var outdoor := str(a.get("kind", "outdoor")) == "outdoor"
+	# Outdoors: Heartvale's sunny sky. Indoors: warm lamplight. Caves: dim.
 	if _lighting:
 		var env := _lighting.get_node_or_null("WorldEnvironment") as WorldEnvironment
-		if env and env.environment:
-			env.environment.background_mode = Environment.BG_SKY if outdoor else Environment.BG_COLOR
-			env.environment.background_color = Color(0.03, 0.03, 0.04)
-			env.environment.fog_enabled = outdoor
+		if env:
+			TownLook.apply(env, _lighting.get_node_or_null("Sun") as DirectionalLight3D, str(a.get("kind", "outdoor")))
 	for n in map.npcs:
 		if str(n.get("kind", "")) != "person" or not _in_area(int(n.x), int(n.y)):
 			continue
@@ -168,10 +165,6 @@ func _process(delta: float) -> void:
 	var off := Vector3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), cos(cam_yaw) * cos(cam_pitch)) * cam_dist
 	camera.position = camera.position.lerp(focus + off, minf(1.0, delta * 8.0)) if me else focus + off
 	camera.look_at(focus, Vector3.UP)
-	if _lighting:
-		var sun := _lighting.get_node_or_null("Sun") as DirectionalLight3D
-		if sun:
-			sun.visible = str(area.get("kind", "outdoor")) == "outdoor"
 	_poll_keys()
 
 

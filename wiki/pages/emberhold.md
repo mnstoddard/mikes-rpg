@@ -33,3 +33,8 @@ Since version 0.20 (on the dev test server first) the Prologue happens inside th
 Ordinary townsfolk (Baker Hanna, little Pip, Guard Dunstan and others) walk the streets. Everyone in the game: see [[People in the game]].
 
 People in the game call it Emberhold, and the town history book is "Emberhold: a Town History".
+
+## In the Emberfall app (version 0.27)
+
+The Godot app builds Emberhold from the same town plan as the web game, in more detail: every house has real walls (stone, timber-framed plaster or planks), framed windows with coloured shutters and flower boxes, a front door and a pitched roof of red tiles, slate, dark tiles or thatch, many with chimneys. Shops you can go into have a hanging sign, a lantern and barrels by the door. The city wall has battlements and round towers, and each gate has a stone arch over it. The Glass River has moving water between stone banks, with mooring posts along the wharf and low stone walls on the bridge. The bell tower stands on Market Square, the Training Ground has its crafting stations, and the lawns have grass, flowers and bushes. Heartvale and Emberhold are bright and sunny in the app; indoors the light switches to warm lamplight.
+

@@ -18,6 +18,7 @@ var areas: Array = []
 var doors: Array = []
 var npcs: Array = []
 var labels: Array = []
+var buildings: Array = []
 var version := ""
 
 ## How each kind of tile looks: [material, how tall the block is (m), what to put on top].
@@ -27,7 +28,7 @@ const LOOK := {
 	"path": ["path", 0.0, ""], "gravel": ["path", 0.0, ""], "dig": ["dirt", 0.0, ""], "sand": ["sand", 0.0, ""],
 	"citystreet": ["cobblestone", 0.0, ""], "cobble": ["cobblestone", 0.0, ""], "terrace": ["flagstone", 0.0, ""],
 	"water": ["water", -0.45, ""], "bridge": ["planks", 0.0, ""],
-	"tree": ["grass", 0.0, "tree"], "hedge": ["leaves_broad", 1.3, ""], "rock": ["grass", 0.0, "rock"],
+	"tree": ["grass", 0.0, "tree"], "hedge": ["leaves_broad", 0.6, ""], "rock": ["grass", 0.0, "rock"],
 	"cliff": ["rock", 4.0, ""], "cavewall": ["slate", 4.0, ""], "cave": ["dirt", 0.0, ""], "crystal": ["dirt", 0.0, "crystal"],
 	"wall": ["stone_brick", 4.0, ""], "marblewall": ["plaster", 4.0, ""], "rampart": ["stone_brick", 6.0, ""], "tower": ["stone_brick", 9.0, ""],
 	"gateway": ["cobblestone", 0.0, ""], "gate": ["path", 0.0, ""], "door": ["planks", 0.0, ""], "innerdoor": ["planks", 0.0, ""],
@@ -51,6 +52,7 @@ const PROPS := {
 	"stall": ["res://assets/scenery/props/prop_market_stall_red.glb", "res://assets/scenery/props/prop_market_stall_blue.glb", "res://assets/scenery/props/prop_market_stall_green.glb"],
 	"well": ["res://assets/scenery/props/prop_well.glb"],
 	"brazier": ["res://assets/scenery/props/prop_campfire.glb"],
+	"fence": ["res://assets/scenery/fences_and_bridges/fence_wood_picket.glb"],
 }
 
 
@@ -72,6 +74,7 @@ static func load_default() -> WorldMap:
 	m.doors = d.doors
 	m.npcs = d.npcs
 	m.labels = d.labels
+	m.buildings = d.get("buildings", [])
 	m.version = str(d.version)
 	return m
 
@@ -118,10 +121,19 @@ func build_area(area: Dictionary) -> Node3D:
 	var blocks := {} # material -> Array[Transform3D]
 	var props := {} # prop kind -> Array[Transform3D]
 	var rng := RandomNumberGenerator.new()
+	# Outdoors the town dresser builds the houses, towers and plants; indoors the
+	# interior dresser builds the furniture. Tiles they cover become plain floor.
+	var kind := str(area.get("kind", "outdoor"))
+	var dresser = TownDresser.new(self, area) if kind == "outdoor" else InteriorDresser.new(self, area)
+	var covered: Dictionary = dresser.covered
 	for y in range(y0, y0 + ah):
 		for x in range(x0, x0 + aw):
 			var t := tile(x, y)
 			var look: Array = LOOK.get(t, ["grass", 0.0, ""])
+			if covered.has(y * w + x):
+				look = [covered[y * w + x], 0.0, ""]
+			elif dresser.restyle.has(t):
+				look = dresser.restyle[t]
 			var mat: String = look[0]
 			if mat == "":
 				continue
@@ -140,6 +152,10 @@ func build_area(area: Dictionary) -> Node3D:
 			if prop != "":
 				rng.seed = y * 100003 + x
 				var turn := Basis(Vector3.UP, rng.randf() * TAU)
+				if prop == "fence":
+					# Fences run along their neighbours.
+					var along_x := tile(x - 1, y) == "fence" or tile(x + 1, y) == "fence"
+					turn = Basis(Vector3.UP, 0.0 if along_x else PI * 0.5)
 				var s := 1.0
 				if prop == "tree":
 					s = rng.randf_range(0.85, 1.25)
@@ -164,7 +180,35 @@ func build_area(area: Dictionary) -> Node3D:
 		root.add_child(mi)
 	for prop in props:
 		_place_props(root, prop, props[prop])
+	root.add_child(dresser.build())
 	return root
+
+
+## Draws many copies of one model file (each of its meshes as one MultiMesh).
+## `fade_at` (metres): past this distance from the camera they aren't drawn (0 = always).
+func place_model(root: Node3D, path: String, xforms: Array, shadows := true, fade_at := 0.0) -> void:
+	if xforms.is_empty():
+		return
+	var parts := _scene_meshes(path)
+	for part in parts:
+		var mesh: Mesh = part[0]
+		var local: Transform3D = part[1]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = xforms.size()
+		for i in xforms.size():
+			mm.set_instance_transform(i, xforms[i] * local)
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "Model_%s" % path.get_file().get_basename()
+		mi.multimesh = mm
+		if not shadows:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if fade_at > 0.0:
+			mi.visibility_range_end = fade_at
+			mi.visibility_range_end_margin = 10.0
+			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		root.add_child(mi)
 
 
 var _mats := {}

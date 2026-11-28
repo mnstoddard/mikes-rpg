@@ -89,3 +89,28 @@ server on the app's login screen.
 2. In Godot's Project Manager, click **Import** and pick `godot/project.godot`.
 3. The first time, Godot imports all the textures and models (this takes a minute or two).
 4. Press **Play** (the ▶ button at the top right).
+
+### How places are drawn (version 0.27)
+
+- `scripts/app/world_map.gd` lays the ground tiles. Then a dresser adds everything standing on them:
+  - `town.gd` (outdoors): every house in the town plan (`buildings` in `data/world.json`) built from a kit of
+    walls, windows, shutters, doors, roofs and chimneys; the Emberhall as the castle from the lore; the bell tower,
+    wall towers, battlements and gate arches; the river's water, banks and bridge walls; crafting stations,
+    statues, lanterns, and grass, flowers and bushes.
+  - `interior.gd` (indoors): bookcases, beds, tables, grilles, braziers with fire, and in the Emberhall the
+    marble floor, white and gold walls, columns, the Heart Shrine, the Ember Circle's statues and drifting embers.
+- `mesh_kit.gd` is the little modelling kit they use (boxes, roofs, cylinders, cones), merged into a few meshes
+  per area so hundreds of houses stay quick. `town_look.gd` holds the kit's materials and the light for each kind
+  of area (sunny outdoors, warm lamplight indoors, dim caves). `flames.gd` and `statue.gd` make fires and statues.
+- `assets/shaders/water.gdshader` is the moving water.
+
+### Taking screenshots without opening the editor
+
+```
+godot --path godot --script tools/shots/shots.gd -- emberhold /tmp/shots "77,250,0,0.16,52" "80,277,0.6,0.75,150"
+```
+
+Each view is a spot in map tiles (x, y), the camera's turn and tilt (radians) and its distance in metres. On a
+server with no screen, run it under `xvfb-run` (it needs a graphics driver: Mesa's lavapipe works).
+`tools/shots/model_shot.gd` takes a picture of single model files.
+
