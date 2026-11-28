@@ -1,4 +1,4 @@
-// Story weapons from docs/QUESTLINE.md. None are in the game's rules yet:
+// Story weapons from the quest plan (see the wiki's Planned quests page). None are in the game's rules yet:
 //   - Warden's weapon: Huntmaster Kael's reward for The Hollow Wolves (1.10),
 //     a blade, bow or staff depending on how you fight best.
 //   - Goblin-forged dagger: from Goblin Trouble (2B.4).

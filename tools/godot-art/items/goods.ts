@@ -496,8 +496,8 @@ const POTIONS: [string, string, number, "round" | "tall", string][] = [
   ["swift_potion", "Swiftness potion", 0x5fd0d8, "tall", "Move faster. Bright teal."],
   ["hunter_potion", "Hunter's brew", 0x9a6e46, "round", "Better hunting and loot. Earthy brown."],
   ["nightsight_potion", "Night sight potion", 0x8a5cff, "tall", "See in the dark. Violet."],
-  ["tithe_potion", "Tithe tonic", 0xf2c14e, "round", "A golden tonic for the Lighthall's tithe."],
-  ["soultrap_potion", "Ember trap potion", 0xffb347, "tall", "Traps a defeated monster's ember in a soul gem."],
+  ["tithe_potion", "Tithe tonic", 0xf2c14e, "round", "A golden tonic that clears a Tithe mark."],
+  ["soultrap_potion", "Ember trap potion", 0xffb347, "tall", "Traps a defeated monster's ember in a refined emberstone."],
 ];
 
 export const GOODS_DEFS: ItemDef[] = [
@@ -552,7 +552,7 @@ export const GOODS_DEFS: ItemDef[] = [
   ...Object.keys(GEMS).filter((k) => k !== "emberstone").map((k) => D(`rough_${k}`, `Rough ${GEMS[k].name.toLowerCase()}`, "Jewelry", `${GEMS[k].name} crystals growing from a stone, before cutting.`, () => roughGem(k), [`rough_${k}*`])),
   D("cut_gem", "Cut gem", "Jewelry", "A cut, polished gem. Swap the gem for each kind.", () => cutGem(), ["cut_*"], { swaps: ["gem"] }),
   D("amulet", "Amulet", "Jewelry", "A heart-shaped pendant with a gem on a fine chain.", () => amulet(), ["amulet_*"], { swaps: ["jewel", "gem"] }),
-  D("emberstone", "Emberstone", "Jewelry", "A soul gem with an ember glowing inside.", soulGem, ["*soul*", "*ember*"]),
+  D("emberstone", "Emberstone", "Jewelry", "A refined emberstone with an ember glowing inside.", soulGem, ["*soul*", "*ember*"]),
   // magic and quest items
   D("book_haste", "Spell book: Haste", "Magic", "Green covers and a glowing green gem.", () => spellBook(0x4f7f45, 0x7be38a), ["book_haste"]),
   D("book_invisibility", "Spell book: Invisibility", "Magic", "Slate covers and a pale glowing gem.", () => spellBook(0x6e7680, 0xe8f0ff), ["book_invisibility"]),

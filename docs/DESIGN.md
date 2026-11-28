@@ -1,12 +1,12 @@
-# Mike's RPG: the big expansion design
+# Emberfall: the big expansion design
 
 This is the plan for the next big round of the game: new disciplines and skills,
 magic and enchanting, potions, farming, parties, a bigger town with a trainer
 for every skill, and a day and night cycle.
 
-Nothing here is built yet. Read it, change anything you like, and say **GO**
-when you want a stage built. The last two sections are the build order
-(stages) and the questions that are still open.
+Most of this is built now (see the build order in section 13). For what is in the
+game today, the **Emberfall Wiki** is the source of truth: it's built from the
+game's code. Keep this doc for the design reasons and the parts not built yet.
 
 Quick words used in this doc:
 
@@ -105,7 +105,7 @@ New rock nodes join the ore rocks:
 
 - **Gem rocks**: ruby, sapphire, emerald, topaz and amethyst. Each rock gives
   one type of gem.
-- **Emberstone rock**: gives raw emberstone, which becomes empty soul gems.
+- **Emberstone rock**: gives raw emberstone, which becomes empty refined emberstones.
 
 **Gem size is a number, not a name.** Every gem you mine has a size in carats,
 for example "Ruby, 2.7 ct". There are no tiers like Small or Grand. Size can be
@@ -116,7 +116,7 @@ rock push the odds toward bigger finds:
 - Each Mining level and each Mastery level of that rock nudges the average up.
 - There is always a small chance of a surprisingly big one.
 
-Emberstone works the same way: a bigger emberstone holds more soul energy.
+Emberstone works the same way: a bigger emberstone holds more ember.
 
 Gems show their size in the item name, and gems of different sizes take
 separate bag slots (you can't stack a 1 ct ruby with a 5 ct ruby).
@@ -151,7 +151,7 @@ What you can find (more types unlock with Foraging level):
 | Blue lotus | Lake shore | Mana potion |
 | Wild honey (from a hive) | Old trees | Stamina potion, cooking |
 | Glowcap mushroom (night only) | Dark Forest | Night vision potion |
-| Moonpetal (night only) | Hills | Soul trap duration potion |
+| Moonpetal (night only) | Hills | Ember trap duration potion |
 | Truffle | Under oak trees | Cooking, sells well |
 | Old bones | Ruins, graveyard | Strength potion, bait |
 | Iron root | Rocky ground | Strength potion |
@@ -201,11 +201,11 @@ the dire wolf and ghouls are still to come.
 | Wolf *(exists)* | 8 | Dark Forest, Wolf Hollow | Wolf pelt, wolf fang |
 | Fire beetle | 10 | Quarry | Beetle shell (fire resist potion), glowing gland |
 | Cave spider | 14 | Cave | Spider silk (tailoring, bowstrings), venom sac (poison) |
-| Will-o'-wisp (night only) | 16 | Dark Forest | Wisp essence (big soul value) |
+| Will-o'-wisp (night only) | 16 | Dark Forest | Wisp essence (lots of ember) |
 | Dire wolf (group quest boss) | 20 | Wolf Hollow | Dire wolf pelt, big fang |
 | Grave ghoul (night only) | 22 | Graveyard | Bone dust, ghoul eye |
 
-Monster strength also sets how much **soul energy** it gives when soul trapped
+Monster strength also sets how much **ember** it gives when ember trapped
 (section 5).
 
 ---
@@ -308,7 +308,7 @@ Smithing also does what a Jewelcrafting skill would have done. At the anvil
 - **Make settings**: rings, amulets and inlays in bronze, silver, gold, platinum
   or iridium (each unlocks at its own Smithing level).
 - **Set gems** into rings and amulets.
-- **Shape soul gems** from raw emberstone.
+- **Shape refined emberstones** from raw emberstone.
 
 **How stage 7 was built:**
 
@@ -322,8 +322,8 @@ Smithing also does what a Jewelcrafting skill would have done. At the anvil
 - **Cutting** happens at the anvil (Cut gems tab). Amethyst needs Smithing 5,
   topaz 10, emerald 15, sapphire 20, ruby 25 and emberstone 10. A cut can be
   flawless (keeps all of it), good (85%), clumsy (60%) or shatter (gone). Higher
-  Smithing means better cuts. Emberstone always cuts cleanly into an empty soul
-  gem of the same size.
+  Smithing means better cuts. Emberstone always cuts cleanly into an empty refined
+  emberstone of the same size.
 - **Rings** (1 bar) and **amulets** (2 bars) are made at the anvil in bronze
   (Smithing 5), silver (15), gold (25), platinum (45) or iridium (65), with or
   without a cut gem. A failed try loses the bars but keeps the gem. Better metal
@@ -354,7 +354,7 @@ and they use mana. There are three kinds:
   monster).
 - **Defense**: Stone skin (less damage taken), Heal, Ward (blocks the next hit).
 - **Utility**: **Invisibility** (walk through danger zones without being
-  attacked; it breaks if you attack), Light (see at night), Soul trap, Sleep,
+  attacked; it breaks if you attack), Light (see at night), Ember trap, Sleep,
   Detect (shows forage spots and gem rocks nearby).
 
 How you learn spells:
@@ -371,29 +371,29 @@ seconds for 10 mana at high Mastery.
 Mana comes back slowly over time, online and offline (it already does today),
 and mana potions top it up fast.
 
-### Soul trap
-Soul trap is a spell you cast on a monster. It lasts **60 seconds**:
+### Ember trap
+Ember trap is a spell you cast on a monster. It lasts **60 seconds**:
 
 - The monster gets a clear **purple glow** while it's trapped.
 - In the last 10 seconds the glow **starts blinking** so you know it's wearing
   off.
-- If the monster dies while trapped (by anyone in your party, or you), its soul
-  energy goes into the **emptiest soul gem in your bag that still has room**.
+- If the monster dies while trapped (by anyone in your party, or you), its
+  ember goes into the **emptiest refined emberstone in your bag that still has room**.
 
-A soul gem is **not one monster per gem**. Each monster gives soul energy based
+A refined emberstone is **not one monster per gem**. Each monster gives ember based
 on its strength (a slime gives a little, a dire wolf a lot). A gem's capacity
-comes from its size, so a 0.5 ct soul gem fills from a few slimes, and a 6 ct
+comes from its size, so a 0.5 ct refined emberstone fills from a few slimes, and a 6 ct
 gem needs many strong monsters. Bigger, fuller gems power stronger enchantments.
-A gem shows how full it is, like "Soul gem, 3.2 ct, 140 / 320 souls".
+A gem shows how full it is, like "Refined emberstone, 3.2 ct, 140 / 320 ember".
 
-A Moonpetal potion makes soul trap last longer.
+A Moonpetal potion makes ember trap last longer.
 
 **How stage 8 was built:**
 
 - **Spell bar**: under your gear, 4 slots to start, plus 1 for each spell you
   raise to Mastery 10 (up to 8). Click a slot or press its number key (1 to 8)
   to cast. Press ✎ to arrange it: pick a slot, then a spell.
-- **Spells by level** (Spellcasting): Firebolt 1, Ward 3, Frost bolt 5, Soul
+- **Spells by level** (Spellcasting): Firebolt 1, Ward 3, Frost bolt 5, Ember
   trap 6, Heal 8, Sleep 10. A new spell goes on the bar by itself if there's room.
 - **Spell books**: Haste (Spellcasting 12), Invisibility (15) and Frost nova
   (20). Read a book from your bag to learn it. Moss sells Haste and Frost nova
@@ -409,12 +409,12 @@ A Moonpetal potion makes soul trap last longer.
   monster within 2 tiles.
 - **Mastery** of a spell: -1% mana a level (down to half), +2% strength or
   length a level.
-- **Soul trap** works on the monster you're fighting, or the closest one within
+- **Ember trap** works on the monster you're fighting, or the closest one within
   6 tiles. It glows purple for 60 seconds and blinks in the last 10. If it dies
-  trapped, its souls (4 per monster level plus half its health) go to the
-  caster's best soul gem: the smallest one it fits in whole, or else the one with
+  trapped, its ember (4 per monster level plus half its health) go to the
+  caster's best refined emberstone: the smallest one it fits in whole, or else the one with
   the most room. Only the caster's gem fills.
-- **Soul gems** hold 50 souls per carat and show how full they are ("Soul gem,
+- **Refined emberstones** hold 50 ember per carat and show how full they are ("Refined emberstone,
   3.1 ct (45% full)"). A slime fills about half of a 0.5 ct gem.
 
 ### Enchanting (new)
@@ -422,7 +422,7 @@ Enchanting adds magic effects to gear at an **enchanting altar** in the Mages'
 Guild. Every enchantment uses:
 
 1. **The item** to enchant (a staff, a piece of armor, or a tool).
-2. **A filled soul gem**: the power. It's used up.
+2. **A filled refined emberstone**: the power. It's used up.
 3. **A cut gem**: the effect. Gem type picks the effect, and gem size sets how
    strong it is. It's used up.
 4. **Optional metal inlay** (bronze, silver, gold, platinum or iridium): raises
@@ -441,9 +441,9 @@ What each gem does:
 
 Plus damage reduction on armor from any gem with a gold inlay (to be balanced).
 
-**Enchanted staffs**: a plain staff (from Handicraft) plus a soul gem plus a gem
+**Enchanted staffs**: a plain staff (from Handicraft) plus a refined emberstone plus a gem
 makes a magic staff that fires bolts. Its strength comes from the wood type and
-the soul gem's size and fullness. Each bolt uses a **tiny bit of mana** (about 1),
+the refined emberstone's size and fullness. Each bolt uses a **tiny bit of mana** (about 1),
 so staves are a cheap way to fight, while spells are stronger but cost more.
 
 **The skill tree**: Enchanting starts with just basic items (tools and simple
@@ -456,10 +456,10 @@ stage 9 notes):
 
 - **Learning it**: Archmage Ysolde's chapter goes on after her first lesson.
   Ask her about the altar, and she teaches Enchanting (a Wisdom skill) and gives
-  you a small full soul gem to try it with. The altar stands by the guild door.
-- **Every enchantment uses up a soul gem with souls in it.** Power grows with
-  the square root of its souls (a full 0.5 ct gem is about 10, a full 3.1 ct one
-  about 25), +1% per Enchanting level. Enchanting XP is 10 plus half the souls.
+  you a small full refined emberstone to try it with. The altar stands by the guild door.
+- **Every enchantment uses up a refined emberstone with ember in it.** Power grows with
+  the square root of its ember (a full 0.5 ct gem is about 10, a full 3.1 ct one
+  about 25), +1% per Enchanting level. Enchanting XP is 10 plus half the ember.
 - **Staffs** (any staff) also take a **cut gem**, which picks the effect:
   ruby fire (extra damage), sapphire frost (slows), emerald poison (4 hits over
   time), topaz lightning (jumps to a second monster) and amethyst life steal.
@@ -473,7 +473,7 @@ stage 9 notes):
   Bounty (extra finds, or extra makes for crafting tools), Tireless (less
   stamina) or Wisdom (more XP).
 - **One enchantment per item.** Taking it off is free, but the magic (and its
-  soul gem) is lost, and the item is "spent": it won't take another.
+  refined emberstone) is lost, and the item is "spent": it won't take another.
 - **Enchanting tree**: Second slot (items hold 2 different enchantments),
   Potency (+10% power a rank) and Re-enchant (enchant a spent item again).
 - **Mend** (Spellcasting 18, 20 mana): fixes your most worn tool or piece of
@@ -509,7 +509,7 @@ The original plan, for later stages:
   the Mages' Guild**. The cost scales with how worn the item is and how strong
   it is (a mithril sword with an enchantment costs much more than a bronze axe).
 - Once you learn the **Mend** spell (Enchanting tree), you repair things
-  yourself for mana and a bit of soul energy. Mend starts with basic items;
+  yourself for mana and a bit of ember. Mend starts with basic items;
   repairing enchanted items is a later tree unlock.
 
 ### Alchemy (new)
@@ -536,7 +536,7 @@ spoiled brews).
 | Swiftness | Boar tusk + ginseng | 15 | Walk 15% faster, 5 minutes |
 | *Hunter's brew (hidden)* | Wolf fang + boar tusk | 18 | A little of both, 5 minutes |
 | Night sight | Moonpetal + blue lotus | 20 | No darkness at night, 5 minutes |
-| Soul trap | Venom sac + moonpetal | 25 | Soul trap lasts 50% longer (for stage 8) |
+| Ember trap | Venom sac + moonpetal | 25 | Ember trap lasts 50% longer (for stage 8) |
 
 Hidden recipes show as ❓ until you brew one; the table hints "something
 stirs" when your mix makes one. Running buffs show under the mana bar with
@@ -556,7 +556,7 @@ or made later by Smelting sand into glass).
 | Strength | Iron root + old bones | Hit harder for 5 minutes |
 | Speed | Fairy moss + boar tusk | Move and work faster for 5 minutes |
 | Night vision | Glowcap + ghoul eye | See clearly at night |
-| Soul trap | Moonpetal + wisp essence | Soul trap lasts twice as long |
+| Ember trap | Moonpetal + wisp essence | Ember trap lasts twice as long |
 | Fire resistance | Beetle shell + red cap | Take less fire damage |
 
 Alchemy level and potion Mastery make stronger potions and fewer failed brews.
@@ -613,7 +613,7 @@ Mages' Guild board).
   Defeat 4 bandits and bring 2 stolen rings, for a steel helmet and 30 silver.
   Side quests don't count toward "all lessons done", and chapters can now
   need a level in any skill (Stage 13 uses this too).
-- **The Mages' Guild board** also asks you to trap souls (if you know Soul
+- **The Mages' Guild board** also asks you to trap ember (if you know Ember
   trap), brew potions (if you know Alchemy) or enchant things (if you know
   Enchanting); these count up by themselves. Guild rank still sets how big
   your enchanted chest can be, separate from Renown.
@@ -781,7 +781,7 @@ Planned chapters (the full list, as more skills arrive):
 | Farmer Odo | Farming | Buy a plot (Odo pays for the first), plant, harvest |
 | Huntmaster Kael | Hunting, Melee, Ranged, Defense | Today's combat lesson, then the wolf |
 | Woodworker Rook | Handicraft | Make bait, a bow, a plain staff and leather boots |
-| Archmage Ysolde | Spellcasting | Learn spells, cast Soul trap and fill a gem |
+| Archmage Ysolde | Spellcasting | Learn spells, cast Ember trap and fill a gem |
 | Enchanter Vale | Enchanting | Enchant your plain staff; see the Repairer |
 | Alchemist Moss | Alchemy | Brew a health potion |
 | Shopkeeper Tam | Trading | Buy, sell, use the sell slider |
@@ -870,8 +870,8 @@ quest chapter as it goes, so the main quest grows with the game.
 | **4. Wear and repair** ✅ built | Worn-out gear becomes Broken instead of vanishing, armor wears from damage, the paid Repairer | Needed before enchanting |
 | **5. Foraging, Hunting and new monsters** ✅ built | Shovel, forage spots, ingredients, night herbs; slimes, bats, boars, beetles, spiders and night monsters; kill XP split by damage share; Hunting drop bonus | Ingredients for potions and crafting |
 | **6. Alchemy** ✅ built | Alchemy table, vials, the potion list | Uses stage 5's ingredients |
-| **7. Gems and emberstone** ✅ built | Gem and emberstone rocks with continuous sizes, and Smithing's gem cutting, rings, amulets, inlays and soul gems | Needed for enchanting |
-| **8. Spellcasting** ✅ built | Spell bar, new spell list, learning by level and books, Invisibility, Soul trap with the glow and blink, filling soul gems | Needed for enchanting |
+| **7. Gems and emberstone** ✅ built | Gem and emberstone rocks with continuous sizes, and Smithing's gem cutting, rings, amulets, inlays and refined emberstones | Needed for enchanting |
+| **8. Spellcasting** ✅ built | Spell bar, new spell list, learning by level and books, Invisibility, Ember trap with the glow and blink, filling refined emberstones | Needed for enchanting |
 | **9. Enchanting** ✅ built | Enchanting altar, staffs, armor and tool enchants, the Mend spell, Enchanting tree unlocks | Needs stages 4, 7 and 8 |
 | **10. More Handicraft** ✅ built | Cloth and leather armor, bows, arrows and plain staffs, all in Handicraft | Uses hides, silk and logs |
 | **11. Farming** ✅ built | Farm area, buying and expanding plots, seeds, real-time growth | Independent, can move earlier |

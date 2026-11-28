@@ -4,7 +4,7 @@ icon: 📜
 summary: High Keeper Aldric shows you the Emberhall. Keeper Oren tells how the king saved the land, and three Emberguard each teach you how something works.
 ---
 :::note Built in version 0.21
-This is how the quest plays since version 0.21 (on the dev test server first). The exact lines are under "In the game" below. Leave notes with ✏️ Suggest a change.
+This is how the quest plays since version 0.21. The exact lines are under "In the game" below. Leave notes with ✏️ Suggest a change.
 :::
 
 ## How it plays

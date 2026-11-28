@@ -3,8 +3,16 @@
 Each update gets a version number. The newest is at the top. The game shows its version at the
 bottom of Settings, and every 🐞 report records which version it came from. The same list lives
 in `shared/version.ts` (the game reads it from there), so update both together.
-Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam
-(see docs/VERSION-1.0-PLAN.md).
+Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
+
+## 0.27 · 28 November 2026 · Clean-up: old story leftovers, and getting ready for the emberfall server
+
+- Story clean-up in the wiki: Archmage Vale's page now tells the same official story as everywhere else (nobody knows why the fire woke; Wick is blamed for the Sundering War, not the Emberfall). The Sundering War, Mages' Guild and History pages match. The Wick page no longer says the plinth shows an S. The Main questline lists The Training Ground instead of the old name The Old Sweeper.
+- Old story documents removed: the first story plan (the Wellspring, the Lighthall and the Lightkeepers), its quest list, and the three.js Version 1.0 plan. The wiki is the one place for the story now. The design doc uses today's names (refined emberstone and Ember trap, not soul gem and soul trap).
+- In the Emberfall app's item gallery, the Tithe tonic, Ember trap potion and filled emberstone descriptions use today's names.
+- Getting ready to move the live game to a new Render service called emberfall: step-by-step guide in docs/RENDER-SWITCH.md. The app already knows the old address, so once the new one is set, app players switch over by themselves. Nothing moves until the new service is running.
+- New docs/NEW-PROJECT-SETUP.md: how to set up a fresh Claude project for Emberfall, the pages to keep, and which old files aren't needed. The README is shorter and points to the wiki for how the game plays.
+- Nothing changes in how the web game or the app plays.
 
 ## 0.26 · 28 November 2026 · A guide for building Emberfall
 

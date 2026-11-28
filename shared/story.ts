@@ -1,5 +1,5 @@
 // The story: the Prologue (Awakening) and Act 1 (The First Trial), from
-// docs/QUESTLINE.md. These chapters go round the trainers'
+// the Emberfall Wiki's Main story page. These chapters go round the trainers'
 // lessons in shared/quests.ts:
 //
 //   Awakening -> The Hall of Embers -> Light the Way -> The Training Ground

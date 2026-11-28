@@ -13,7 +13,7 @@ On claude.ai you can filter this list, and move quests up and down to try a new 
 | Prologue | Quest | Awakening |  |  |  |
 | Prologue | Quest | The Hall of Embers |  |  |  |
 | Prologue | Quest | Light the Way |  |  |  |
-| Prologue | Quest | The Old Sweeper |  |  |  |
+| Prologue | Quest | The Training Ground |  |  |  |
 | Prologue | Lesson | Living off the land |  |  |  |
 | Prologue | Lesson | Buying and selling |  |  |  |
 | Prologue | Lesson | The woodcutter's start |  |  |  |

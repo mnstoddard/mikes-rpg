@@ -22,7 +22,7 @@ Read this before every task. These are Mike's standing rules.
 ## Every update: version number + history
 
 Every change that goes live gets the **next version number** (each update adds 0.1: 0.25, 0.26 ...
-0.99; **1.0 is saved for the finished game on Steam**, see `docs/VERSION-1.0-PLAN.md`).
+0.99; **1.0 is saved for the finished game on Steam**).
 The web game and the app share **one** version number.
 
 In the same pull request:
@@ -66,9 +66,9 @@ elements the wiki no longer has.
 | `godot/` | The Emberfall app (Godot 4.7). `scripts/app/` is the game client, `assets/` the textures, materials and characters, `art/style-guide.json` the art rules, `data/world.json` the exported world. See `godot/README.md`. |
 | `tools/` | Checks and helpers: `reach-check.ts`, `check-world.ts`, `playtest.ts`, `json-door-test.mjs`, `export-godot-data.ts`, `godot-art/`. |
 | `wiki/` | The Emberfall Wiki: `pages/*.md`, `build.ts`, built `emberfall-wiki.html`. |
-| `docs/` | Design, story, questline and plans (`DESIGN.md`, `STORY.md`, `QUESTLINE.md`, `VERSION-1.0-PLAN.md`). |
+| `docs/` | `DESIGN.md` (the mechanics design and the reasons behind it), `AUDIO-CREDITS.md`, `RENDER-SWITCH.md` (moving the live game to the `emberfall` Render service), `NEW-PROJECT-SETUP.md` (setting up a Claude project for Emberfall). The story lives in the wiki, not here. |
 | `CHANGELOG.md`, `shared/version.ts` | The version history. |
-| `render.yaml` | The Render service (`emberfall`): free web service, auto-deploys `main`. Secrets `DATABASE_URL` and `ADMIN_PASSWORD` are set in the Render dashboard, never in code. |
+| `render.yaml` | The Render service (still `mikes-rpg` until the move to `emberfall` in `docs/RENDER-SWITCH.md` is done): free web service, auto-deploys `main`. Secrets `DATABASE_URL` and `ADMIN_PASSWORD` are set in the Render dashboard, never in code. |
 
 Galleries and review pages Mike uses (published privately on claude.ai, always republish to the same
 link): Report Review, Emberfall Wiki, Emberfall Story Map, Emberfall Cast, Emberfall Art Style,

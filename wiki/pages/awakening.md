@@ -4,7 +4,7 @@ icon: 📜
 summary: The very first quest. You wake at the Heart Shrine, Keeper Celene helps you up, and you dress yourself one piece at a time.
 ---
 :::note Built in version 0.21
-This is how the quest plays since version 0.21 (on the dev test server first). The exact lines are under "In the game" below. Leave notes with ✏️ Suggest a change.
+This is how the quest plays since version 0.21. The exact lines are under "In the game" below. Leave notes with ✏️ Suggest a change.
 :::
 
 ## How it plays
