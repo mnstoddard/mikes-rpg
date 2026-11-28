@@ -5,6 +5,16 @@ bottom of Settings, and every 🐞 report records which version it came from. Th
 in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam.
 
+## 0.31 · 28 November 2026 · Lifelike creatures in the Emberfall app
+
+- Emberfall app (Godot): all 20 creatures are remodelled to look like real animals, a little stylised so they sit next to the lifelike people. No more round cartoon heads and big eyes: real proportions, small lifelike eyes with a proper iris and pupil, and fur, feather and hair streaks in their coats.
+- Town animals: a brown hen with separate tail feathers and a bobbing head, a brown rat with a bare tail, a wild boar with a heavy front, bristle ridge and tusks, and a black and white dairy cow with horns and an udder.
+- Wolves are long-legged timber wolves with pale cheeks and throat and a dark saddle. The hollow wolf keeps its glowing cracks, the alpha wolf has a pale ruff, and the dire wolf a shaggy dark mane and fangs.
+- Cave creatures: the giant bat has leathery wings on long fingers, big ears and fangs; spiders have a flat front body, a big hairy abdomen, eight eyes, fangs and banded legs (wolf-spider stripes on the cave spider, a red hourglass on the giant spider); the fire beetle has wing cases split down the back, jaws and feelers.
+- Slime, wisp and graveyard ghost lose their cartoon smiles and blush. The bosses (Thornmother, Primeval beast, Frost Wyrm, Deep One, Dust Titan) get lifelike eyes, scales, shaggy fur or mottled skin.
+- Each creature's steps now play at the speed that matches its new legs, so their feet don't skate.
+- Nothing changes in the web game.
+
 ## 0.30 · 28 November 2026 · The Emberhall becomes a cathedral
 
 - The Emberhall in the app is now a great white cathedral instead of a castle: a tall nave with a steep gold roof, side aisles with flying buttresses, a transept with rose windows at both ends, two spired towers with the Emberguard's red and gold banners on the front, a deep pointed doorway with the oak doors, and a big glowing rose window over them that is the ring-of-fire mark. The Heart's flame burns in an open lantern under a tall gold spire over the middle, and your room is at the top of the slender north-east tower, the tallest of all.

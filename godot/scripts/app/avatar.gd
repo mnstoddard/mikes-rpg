@@ -31,13 +31,14 @@ static func model_path(kind: String, look: String) -> Array:
 
 
 ## How fast the feet travel in each motion at normal playback (metres per
-## second, measured from the motions). Playback is sped up or slowed down to
+## second, worked out from each motion's leg swing and leg length). Playback is sped up or slowed down to
 ## match how fast someone really moves, so feet stay planted instead of
 ## sliding. [walk, run]
 const STRIDE := {
 	"person": [1.21, 4.0],
-	"wolf": [0.52, 1.73], "hollow_wolf": [0.52, 1.73], "alpha_wolf": [0.6, 1.9], "dire_wolf": [0.6, 1.9],
-	"chicken": [0.41, 1.1], "boar": [0.33, 1.19],
+	"wolf": [0.64, 2.17], "hollow_wolf": [0.64, 2.17], "alpha_wolf": [0.76, 2.6], "dire_wolf": [0.95, 3.25],
+	"chicken": [0.41, 1.1], "boar": [0.43, 1.47], "rat": [0.24, 0.82], "cow": [0.45, 1.5],
+	"giant_spider": [0.85, 2.5], "spider": [0.85, 2.5], "thornmother": [2.1, 6.0],
 }
 const STRIDE_CREATURE := [0.45, 1.3]
 ## Walking faster than its natural pace: up to this much quicker playback.

@@ -56,9 +56,12 @@ def vnoise(p, scale, seed=0):
 
 # ---------------- the creature ----------------
 class Creature:
-    def __init__(s, name, bones, shapes, paints, eyes, anims, cell=0.008, tris=10000, tex=1024, rules=None, ground=True, glow=None, fur=0.08, scale=1.0):
+    def __init__(s, name, bones, shapes, paints, eyes, anims, cell=0.008, tris=10000, tex=1024, rules=None, ground=True, glow=None, fur=0.08, scale=1.0, strands=None):
         s.name, s.bones, s.shapes, s.paints, s.eyes, s.anims = name, bones, shapes, paints, eyes, anims
         s.cell, s.tris, s.tex, s.rules, s.ground, s.glow, s.fur, s.scale = cell, tris, tex, rules or [], ground, glow, fur, scale
+        # strands=(density, amount, axis): fine hair or feather streaks running along one body axis
+        # (2 = nose to tail). Lifelike creatures use this so fur reads as hair, not paint.
+        s.strands = strands
 
     def sdf(s, p, each=False):
         ds = [sh.sdf(p) for sh in s.shapes]
@@ -83,6 +86,13 @@ class Creature:
         if s.fur:  # soft clumps of lighter and darker fur
             v = vnoise(p, 38, 1) * 0.6 + vnoise(p, 90, 2) * 0.4
             col = col * (1 + s.fur * (v[..., None] - 0.5) * 2)
+        if s.strands:
+            dens, amt, axis = s.strands
+            sc = np.full(3, float(dens)); sc[axis] = dens / 9.0  # long along the flow, thin across it
+            st = vnoise(p, sc, 21) * 0.55 + vnoise(p, sc * 2.1, 22) * 0.45
+            st = np.clip((st - 0.5) * 2.2, -1, 1)
+            col = col * (1 + amt * st[..., None])
+            rough = np.clip(rough + 0.05 * st, 0, 1)
         return col, rough, glow
 
     def place_eyes(s):
@@ -208,6 +218,29 @@ def eye_texture(iris, glow=False, N=256):
         h = np.clip(1 - np.hypot(x - cx, y - cy) / rr, 0, 1); col = col + (1 - col) * (np.clip(h * 3, 0, 1))[..., None]
     if glow: col = np.clip(col * 1.0 + ic * 0.5 * (r < 0.86)[..., None], 0, 1)
     return Image.fromarray((to_srgb(col) * 255).astype(np.uint8)[::-1])
+
+def eye_texture_real(iris, pupil='round', N=256, glow=False):
+    """A lifelike eye: a textured iris with fine radial fibres, a darker rim and a real pupil
+    shape ('round', 'slit' up-down like a cat, 'bar' side to side like a goat). No painted
+    highlights: the glossy eye material reflects the real sky instead."""
+    y, x = np.mgrid[0:N, 0:N] / (N - 1) * 2 - 1
+    r = np.hypot(x, y); a = np.arctan2(y, x)
+    ic = hexcol(iris)
+    rng = np.random.default_rng(7)
+    fib = np.zeros_like(r)
+    for k, amp in ((24, 0.5), (57, 0.3), (113, 0.2)):
+        ph = rng.random(4) * 6.28
+        fib += amp * np.sin(a * k + ph[0] + 3 * np.sin(r * 9 + ph[1]))
+    shade = 0.75 + 0.2 * fib + 0.25 * np.clip(1 - r / 0.9, 0, 1)
+    col = ic[None, None, :] * shade[..., None]
+    col = col * (1 - 0.55 * np.clip((r - 0.72) / 0.18, 0, 1))[..., None]  # dark limbal ring
+    if pupil == 'slit': pm = np.hypot(x / 0.12, y / 0.62) < 1
+    elif pupil == 'bar': pm = np.hypot(x / 0.55, y / 0.14) < 1
+    else: pm = r < 0.33
+    col = np.where(pm[..., None], hexcol('#050404'), col)
+    col = np.where((r > 0.92)[..., None], hexcol('#1a1210'), col)
+    if glow: col = np.clip(col + ic * 0.4 * (r < 0.9)[..., None], 0, 1)
+    return Image.fromarray((to_srgb(np.clip(col, 0, 1)) * 255).astype(np.uint8)[::-1])
 
 def eye_mesh(seg=32, rings=16):
     v, n, uv, f = [], [], [], []

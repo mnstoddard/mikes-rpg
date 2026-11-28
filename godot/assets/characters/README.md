@@ -101,7 +101,9 @@ Foes and the human bosses live in the same folder and use the same skeleton:
 | `creature_deep_one.glb` | The Deep One | Saltmere Coast, Act 2C |
 | `creature_dust_titan.glb` | The Dust Titan | Ashen Barrens, Act 2D |
 
-- One smooth skin each (8-14k triangles) with painted textures: colour,
+- Since version 0.31 they are lifelike (real animal proportions, small realistic
+  eyes, fur and feather streaks), made by `creatures3.py`.
+- One smooth skin each (6-15k triangles) with painted textures: colour,
   ORM (ambient occlusion, roughness, metal) and glow where they glow.
 - Separate glossy eyes, fixed to the head bone.
 - Motions: `idle_loop`, `walk_loop`, `run_loop`, `attack`, `hit`, `defeat`,
@@ -115,7 +117,10 @@ The scripts are in `godot/tools/characters/`.
   then painted, rigged and animated):
   `pip install numpy scikit-image fast-simplification xatlas pillow`, then
   `python3 godot/tools/characters/creatures.py godot/assets/characters/creatures [wolf boar ...]`.
-  Each creature is one function in `creatures.py`.
+  The current, lifelike creatures are built by `creatures3.py` (same command,
+  `python3 godot/tools/characters/creatures3.py godot/assets/characters/creatures [wolf boar ...]`);
+  it reuses the rig and motions from `creatures.py` and `creatures2.py`, which hold the older,
+  rounder versions.
 - **People** are exported from the Lifelike Heroes page (the approved hero
   creator) with `run-people.cjs`, which opens the page in a headless browser,
   builds each person from their recipe in `people.json` (body sliders, hair,
