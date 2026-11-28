@@ -138,7 +138,7 @@ export class Person {
   private rodSegs: THREE.Object3D[] = [];
 
   constructor(recipe: CharacterRecipe, opts: { name: string; me?: boolean; npc?: boolean; badge?: string }) {
-    this.hero = createCharacter(recipe);
+    this.hero = createCharacter(recipe, { lod: true });
     this.baseRecipe = recipe;
     this.prepHero();
     this.root.add(this.hero.object);
@@ -196,7 +196,7 @@ export class Person {
     this.dropHeld();
     this.root.remove(this.hero.object);
     this.hero.dispose();
-    this.hero = createCharacter({ ...this.baseRecipe, ...dressed.recipe });
+    this.hero = createCharacter({ ...this.baseRecipe, ...dressed.recipe }, { lod: true });
     for (const id of this.worn) wearArmor(this.hero, id);
     if (dressed.hideHair) for (const h of this.hero.joints.hair) h.visible = false;
     this.prepHero();
@@ -765,7 +765,7 @@ const STATUES: Record<string, StatueDef> = {
 };
 
 /** A character carved in stone, on a plinth. */
-function makeStatue(d: StatueDef): { object: THREE.Group; top: number; dispose: () => void } {
+function makeStatue(d: StatueDef): { object: THREE.Group; top: number; update: () => void; dispose: () => void } {
   const group = new THREE.Group();
   const marble = new THREE.MeshStandardMaterial({ color: d.stone ?? 0xfaf8f2, roughness: 0.5, metalness: 0.02 });
   const plinthMat = new THREE.MeshStandardMaterial({ color: 0xcfc6b2, roughness: 0.7 });
@@ -775,7 +775,7 @@ function makeStatue(d: StatueDef): { object: THREE.Group; top: number; dispose: 
   const cap = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.1, 1.62), plinthMat);
   cap.position.y = plinthH + 0.05;
   group.add(plinth, cap);
-  const hero = createCharacter(makeRecipe({ ...d.recipe, mouth: "neutral" }), { anim: null });
+  const hero = createCharacter(makeRecipe({ ...d.recipe, mouth: "neutral" }), { anim: null, lod: true });
   const J = hero.joints;
   J.shL.rotation.set(d.armL[0], 0, J.rest + d.armL[1]);
   J.shR.rotation.set(d.armR[0], 0, -J.rest + d.armR[1]);
@@ -797,6 +797,8 @@ function makeStatue(d: StatueDef): { object: THREE.Group; top: number; dispose: 
   return {
     object: group,
     top,
+    // Only picks simpler shapes when the camera is far (no animation, and time 0 so the eyes never blink).
+    update: () => hero.update(0, 0),
     dispose: () => { hero.dispose(); marble.dispose(); plinthMat.dispose(); plinth.geometry.dispose(); cap.geometry.dispose(); },
   };
 }
@@ -830,7 +832,7 @@ export function makeStation(npc: NpcDef): StationView {
     // character, posed and carved in white stone, on a plinth.
     const st = makeStatue(STATUES[npc.id]);
     root.add(st.object);
-    parts.push({ update: () => {}, dispose: st.dispose });
+    parts.push({ update: () => st.update(), dispose: st.dispose });
     tag.obj.position.y = st.top + 0.35;
   } else if (npc.id === "heart_shrine") {
     // The Heart Shrine (version 0.14): a tall flame in a wide stone bowl, ringed with gold.

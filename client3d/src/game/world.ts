@@ -6,7 +6,7 @@
 // The message handling below follows client/src/WorldScene.ts closely, so a
 // new server message added there is easy to add here too.
 import * as THREE from "three";
-import { undress } from "../character";
+import { lodCamera, undress } from "../character";
 import { wallCut } from "./wallcut";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -297,6 +297,7 @@ export class World3D {
     if (me) this.footsteps(me);
     this.updateWalk();
     this.placeCamera(dt);
+    lodCamera.copy(this.camera.position); // far-away characters are drawn simpler (character/lod.ts)
     const mine = this.room?.state.players?.get(this.room.sessionId);
     sfx.update(dt, this.myAction);
     const others: { x: number; y: number }[] = [];
