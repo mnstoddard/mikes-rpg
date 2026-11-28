@@ -11,6 +11,6 @@ infobox.Where: [[Emberhold]], south-west of the square
 Its records about [[The Emberheart]] and [[The Ember Circle]] stop around year 500, at the end of the [[Sundering War]]. Scholars find that odd.
 
 ::: secret
-The Guild is honest, but the emberstone it sells ends up feeding [[The Undying]]. Its missing records were taken by the Emberguard, because they told the story of the Emberfall before Wick was blamed for it.
+The Guild is honest, but the emberstone it sells ends up feeding [[The Undying]]. Its missing records were taken by the Emberguard, because they described the Circle's working, the true cause of the Emberfall, from before the history books were rewritten.
 :::
 

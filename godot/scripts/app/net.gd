@@ -16,7 +16,7 @@ var _open := false
 var _queue: Array[String] = []
 
 
-## Opens the connection. url looks like "wss://mikes-rpg.onrender.com/json".
+## Opens the connection. url looks like "wss://emberfall.onrender.com/json".
 func open(url: String) -> void:
 	close()
 	_ws = WebSocketPeer.new()

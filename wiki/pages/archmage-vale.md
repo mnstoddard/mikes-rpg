@@ -8,7 +8,7 @@ infobox.Great_shrine: [[The Heart Shrine]]
 infobox.Died: About year 500, people say
 infobox.Buried: No one knows where
 ---
-**Archmage Vale** was one of the two highest members of [[The Ember Circle]], beside [[Wick]], under [[King Aldemar XVIII]]. Every child is taught that he held the land together after Wick's betrayal caused [[The Emberfall (disaster)|the Emberfall]], raised [[The Heart Shrine]], led [[The Rebuilding]], and created the [[Radiance Ceremony]] so weary heroes could rest with honour. He died at the end of the [[Sundering War]], defeating Wick. No one knows where he's buried.
+**Archmage Vale** was one of the two highest members of [[The Ember Circle]], beside [[Wick]], under [[King Aldemar XVIII]]. Every child is taught that when the land's fire woke under Heartvale, for reasons nobody knows ([[The Emberfall (disaster)|the Emberfall]]), he held the land together, raised [[The Heart Shrine]], led [[The Rebuilding]], and created the [[Radiance Ceremony]] so weary heroes could rest with honour. He died at the end of the [[Sundering War]], defeating Wick the Betrayer. No one knows where he's buried.
 
 ::: secret
 Vale caused the Emberfall. As the Circle's working concluded, he twisted it so its power poured into the Circle, and most of all into himself. It broke loose, and the king died holding it back. The rest of the Circle never knew. Vale took the [[Ember Crown]] from where the king fell; half of it is set in his staff.

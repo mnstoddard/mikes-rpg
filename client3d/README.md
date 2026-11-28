@@ -1,8 +1,7 @@
-# client3d: the 3D game (Version 1.0)
+# client3d: the web game (three.js)
 
-This folder will become the three.js 3D game (see `docs/VERSION-1.0-PLAN.md`).
-For now it holds the **game elements we build and approve first**, so they're
-ready when the 3D world is built.
+This folder is the 3D web game that Render serves, plus the galleries made from
+its game elements. The Godot app (`godot/`) is the other way to play.
 
 ## Trees (`src/trees/`)
 
@@ -296,7 +295,7 @@ same for every player.
 | Group | Pieces |
 |---|---|
 | Ground (`ground.ts`) | Grass, dirt path, cobblestones, sand, withered grass, stony ground, farm soil, snow |
-| Floors (`ground.ts`) | Floorboards, white stone, rugs and carpets, the Lighthall's glowing floor, cave floor, crystal floor |
+| Floors (`ground.ts`) | Floorboards, white stone, rugs and carpets, the Emberhall's glowing floor, cave floor, crystal floor |
 | Walls and roofs (`building.ts`) | Timber-frame, wooden, stone, white stone, Mages' Guild and cave walls; cliff, hedge, fence, gate, barricade, door, bridge; tiled, thatched and gold roofs; `house()` puts walls and a roof together |
 | On the walls (`ornaments.ts`) | Wall lantern, window (with shutters), shop sign, climbing vines, flower box, banner, wall torch, awning |
 | Ground decorations (`decor.ts`) | Grass tufts, wildflowers, rocks, bushes, mushrooms, reeds, fallen logs, brambles, shells and driftwood, street lamp, well, gravestone, barrels and crates, signpost, statue |
@@ -320,7 +319,7 @@ lantern.poke?.();                                  // the gallery's action butto
 Every piece on its own (ground as a 3 x 3 tile patch, ornaments on a wall,
 decorations on their usual ground), every style side by side, and 8 **sample
 scenes** (town street, the farm, Saltmere Coast, the Thornwood, caves, inside
-a house, the Lighthall, river and lake) built from the styles Mike picks.
+a house, the Emberhall, river and lake) built from the styles Mike picks.
 Click anything in a scene to review it. Day, sunset and night, a wind slider
 and a tile grid. Build it with `npm run gallery:environment -w client3d` (or
 `node build-gallery.mjs environment` in `client3d/`). It makes

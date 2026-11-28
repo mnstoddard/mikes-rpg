@@ -31,6 +31,6 @@ The game takes place in **year 800 After the Fall**. Oldest first. For the offic
 
 ## What the game still says
 
-The game's books, the Emberhall and Act 1 now follow this timeline: the year is 800, the old kingdom is Aldmera, the books blame Wick for the Fall, the empty plinth shows a **W**, embers drift through the Emberhall, and the Act 1 clues show the land dying farthest from the shrines. One thing still follows the older story:
+The game's books, the Emberhall and Act 1 now follow this timeline: the year is 800, the old kingdom is Aldmera, the books say no one knows why the fire woke and blame Wick for the Sundering War, the empty plinth shows a **W**, embers drift through the Emberhall, and the Act 1 clues show the land dying farthest from the shrines. One thing still follows the older story:
 
 - [[Old Maren]] is the fishing teacher. In the new story she's a kindly old woman who helps the Emberborn, and not an Emberborn herself.

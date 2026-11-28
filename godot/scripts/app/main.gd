@@ -2,7 +2,11 @@
 ## (messages, your current task, conversations, and the robe button for brand-new characters).
 extends Node
 
+## The live game's address. When the live game moves to the new Render service "emberfall",
+## change this one line (see docs/RENDER-SWITCH.md).
 const DEFAULT_SERVER := "wss://mikes-rpg.onrender.com/json"
+## Old live addresses: a login screen that remembered one of these shows DEFAULT_SERVER instead.
+const OLD_SERVERS := ["wss://mikes-rpg.onrender.com/json"]
 const SETTINGS := "user://login.cfg"
 
 var world: Node3D
@@ -70,7 +74,10 @@ func _build_login() -> void:
 	v.add_child(sub)
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS)
-	server_edit = _field(v, "Server", cfg.get_value("login", "server", DEFAULT_SERVER), false)
+	var saved_server: String = cfg.get_value("login", "server", DEFAULT_SERVER)
+	if saved_server in OLD_SERVERS:
+		saved_server = DEFAULT_SERVER
+	server_edit = _field(v, "Server", saved_server, false)
 	name_edit = _field(v, "Username", cfg.get_value("login", "username", ""), false)
 	pass_edit = _field(v, "Password", "", true)
 	pass_edit.text_submitted.connect(func(_t: String): _login(false))

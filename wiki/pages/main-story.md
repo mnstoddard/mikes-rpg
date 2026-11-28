@@ -19,7 +19,7 @@ The Prologue and Act 1 are in the game: see [[Quests]] for every built quest, st
 
 ## Act 1 in detail (Heartvale only)
 
-Act 1 stays inside [[Heartvale]]. High Keeper Aldric gives most of it. These are the quests in the game today. Since version 0.20 (on the dev test server first), every one of them happens in Heartvale, out of Emberhold's gates, and follows the new story: the shrines are good, and the land dies farthest from them. *A Flame at the Valley's Edge* replaced *A Flame in the Thornwood*.
+Act 1 stays inside [[Heartvale]]. High Keeper Aldric gives most of it. These are the quests in the game today. Since version 0.20, every one of them happens in Heartvale, out of Emberhold's gates, and follows the new story: the shrines are good, and the land dies farthest from them. *A Flame at the Valley's Edge* replaced *A Flame in the Thornwood*.
 
 | Quest | Giver | What you do | Story beat |
 |---|---|---|---|

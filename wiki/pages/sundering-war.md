@@ -27,5 +27,5 @@ Vale's side won. Ivy and Reed were killed. Wick survived, but the victors took h
 
 **The impostors:** nobody outside the Circle ever learned that Ivy and Reed had died. Vale chose two of the most corrupt Emberguard and Emberborn to take their names and their shrines. Today's Warden Ivy and Warden Reed are those impostors, living on the siphon like the rest of [[The Undying]].
 
-**The rewrite:** at the end of the war Vale faked his death and began rewriting history, so that Wick became the one who caused the Emberfall too. The Emberguard took [[The Mages' Guild]]'s records about the Emberheart around this time.
+**The rewrite:** at the end of the war Vale faked his death and began rewriting history, so that the Circle's working vanished from every book, the Emberfall became a disaster nobody can explain, and Wick became the traitor of the Sundering War. The Emberguard took [[The Mages' Guild]]'s records about the Emberheart around this time.
 :::

@@ -2436,7 +2436,7 @@
   "id": "tithe_potion",
   "name": "Tithe tonic",
   "cat": "Potions",
-  "about": "A golden tonic for the Lighthall's tithe.",
+  "about": "A golden tonic that clears a Tithe mark.",
   "game": [
    "potion_tithe*"
   ],
@@ -2460,7 +2460,7 @@
   "id": "soultrap_potion",
   "name": "Ember trap potion",
   "cat": "Potions",
-  "about": "Traps a defeated monster's ember in a soul gem.",
+  "about": "Traps a defeated monster's ember in a refined emberstone.",
   "game": [
    "potion_soultrap*"
   ],
@@ -2659,7 +2659,7 @@
   "id": "emberstone",
   "name": "Emberstone",
   "cat": "Jewelry",
-  "about": "A soul gem with an ember glowing inside.",
+  "about": "A refined emberstone with an ember glowing inside.",
   "game": [
    "*soul*",
    "*ember*"
