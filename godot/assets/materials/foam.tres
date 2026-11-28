@@ -17,5 +17,6 @@ ao_light_affect = 0.3
 roughness = 1.0
 roughness_texture = ExtResource("3")
 roughness_texture_channel = 1
+texture_filter = 5
 transparency = 1
 cull_mode = 2

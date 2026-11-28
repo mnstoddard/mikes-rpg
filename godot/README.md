@@ -34,6 +34,17 @@ python3 godot/tools/gen.py godot/assets/textures grass rock  # just some
 python3 godot/tools/godot_materials.py godot/assets/textures godot/assets/materials godot/assets/environment godot/art/style-guide.json
 ```
 
+## Lifelike look (version 0.25)
+
+- Ground textures (grass, lush grass, dirt, path, sand, forest floor) are drawn from thousands of
+  single blades, pebbles, grains and leaves (`texlib.Canvas`), not just colour noise.
+- Lighting follows style guide 1.3: ACES filmic colour, bounced light (SSIL), screen-space
+  reflections, the sun from the side at 42°, crisper 4-cascade soft shadows. `project.godot` turns
+  on 16x anisotropic filtering, FXAA with MSAA, better skin scattering and 4096 shadow maps
+  (2048 on phones).
+- People and creatures get their lifelike materials and smoother motion at runtime: see
+  `assets/characters/README.md`.
+
 ## Galleries
 
 - `tools/gallery/build_style.py art/style-guide.json OUT.html` makes the

@@ -235,6 +235,9 @@ func _click(screen: Vector2) -> void:
 			best_d = d
 			best = str(key).substr(2)
 	if best != "":
+		var me_av: Avatar = avatars.get("p:" + me_id)
+		if me_av:
+			(avatars["n:" + best] as Avatar).greet(me_av.position)
 		for n in map.npcs:
 			if str(n.id) == best:
 				npc_clicked.emit(n)

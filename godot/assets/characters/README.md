@@ -63,6 +63,15 @@ Foes and the human bosses live in the same folder and use the same skeleton:
   fewer triangles to draw. `godot/scripts/characters/outfit.gd` does this.
   For the NPCs, foes and bosses the covered regions are already removed; the heroes keep them
   all, because their armor and clothes will change.
+- **Lifelike finish in the app**: `godot/scripts/characters/character_look.gd` upgrades the
+  materials when someone appears in the world: skin with subsurface scattering (light soaks in)
+  and a soft velvet edge, glassy eyes, strand highlights in hair, matte beards, cloth weave three
+  times finer and drawn on both sides. It also hides skin under clothes (`Outfit.hide_covered`).
+- **Moving in the app** (`godot/scripts/app/avatar.gd`): walk and run play at the speed the
+  person really moves (the walk's natural pace is about 1.2 m/s, the run's about 4 m/s; the walk
+  can speed up to 1.8 times), with eased starts and stops and 0.3 s blends. Townsfolk at rest now
+  and then look around, talk or drink, and turn to face you when you talk to them. Anyone hit
+  plays `hit`.
 - **Triangles**: about 30-60k each with everything shown (the hair is the
   biggest part). Godot makes lower-detail versions (LODs) automatically on
   import, so people far away cost much less.
@@ -110,4 +119,9 @@ The scripts are in `godot/tools/characters/`.
 - **People** are exported from the Lifelike Heroes page (the approved hero
   creator) with `run-people.cjs`, which opens the page in a headless browser,
   builds each person from their recipe in `people.json` (body sliders, hair,
-  beard, colours and outfit), bakes every motion and saves the `.glb`.
+  beard, colours and outfit), bakes every motion and saves the `.glb`. Copy the page's folder
+  (`index.html`, `*.bin`, `*.json`, `*.wasm`), link `godot/assets/textures` into it as `tex`, then:
+  `node run-people.cjs PAGE_FOLDER people.json OUT_FOLDER` (and again with `people2.json`).
+  If the headless browser can't reach the internet, `npm i three@0.170.0` somewhere and add
+  `THREE_DIR=/that/node_modules/three` in front. Version 0.25 re-baked everyone from Lifelike
+  Heroes version 13 (the new walk).

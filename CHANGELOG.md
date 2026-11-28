@@ -6,6 +6,15 @@ in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam
 (see docs/VERSION-1.0-PLAN.md).
 
+## 0.25 · 28 November 2026 · Lifelike walking, people, light and ground in the Emberfall app
+
+- Emberfall app (Godot): everyone has the new walk from the Lifelike Heroes page. Feet stay close together instead of waddling, heel then toe, knees bend, hips and shoulders turn against each other and the arms swing loosely. The steps now play at the speed people really move, so feet no longer skate, and starting and stopping eases in.
+- Emberfall app: people look more real. Skin lets light soak in so it looks soft and warm, eyes are glassy, hair has strand highlights, beards are matte, cloth weave is finer, and skin no longer pokes through clothes.
+- Emberfall app: townsfolk look around, chat or have a drink while standing, and turn to face you when you talk to them. People and monsters flinch when hit.
+- Emberfall app: brighter, more natural sunlight. The sun comes from the side so faces and shapes have depth, light bounces off the ground, shadows are crisper, and colours are filmic instead of oversaturated.
+- Emberfall app: new ground textures. Grass is thousands of single blades, dirt has pebbles and dry cracks, paths have packed gravel, sand has grains and shells, and the forest floor has leaves, needles, twigs and moss. Textures stay sharp when seen at a low angle.
+- Nothing changes in the web game.
+
 ## 0.24 · 28 November 2026 · The door for the Emberfall app
 
 - The game server now has a second way in for the coming Emberfall app (made with Godot, for Windows, Mac, iPhone, iPad and Android). App players log in with the same accounts and play in the same world as the web game, so web and app players see each other and play together. Nothing changes for the web game.
