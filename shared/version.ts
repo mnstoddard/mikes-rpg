@@ -13,6 +13,15 @@ export interface GameUpdate { version: string; date: string; title: string; chan
 
 export const UPDATES: GameUpdate[] = [
   {
+    version: "0.24",
+    date: "2026-11-28",
+    title: "The door for the Emberfall app",
+    changes: [
+      { text: "The game server now has a second way in for the coming Emberfall app (made with Godot, for Windows, Mac, iPhone, iPad and Android). App players log in with the same accounts and play in the same world as the web game, so web and app players see each other and play together. Nothing changes for the web game." },
+      { text: "The first test version of the app is in the godot folder: log in, walk around Emberhold and Heartvale (click, tap or W A S D), see other players, townsfolk and monsters, and talk to people." },
+    ],
+  },
+  {
     version: "0.23",
     date: "2026-11-28",
     title: "Simpler characters far away",

@@ -6,6 +6,11 @@ in `shared/version.ts` (the game reads it from there), so update both together.
 Each update adds 0.1 to the number. Version 1.0 is saved for the finished game on Steam
 (see docs/VERSION-1.0-PLAN.md).
 
+## 0.24 · 28 November 2026 · The door for the Emberfall app
+
+- The game server now has a second way in for the coming Emberfall app (made with Godot, for Windows, Mac, iPhone, iPad and Android). App players log in with the same accounts and play in the same world as the web game, so web and app players see each other and play together. Nothing changes for the web game.
+- The first test version of the app is in the godot folder: log in, walk around Emberhold and Heartvale (click, tap or W A S D), see other players, townsfolk and monsters, and talk to people.
+
 ## 0.23 · 28 November 2026 · Simpler characters far away
 
 - Characters far from the camera are drawn with simpler shapes, so towns and the Emberhall run smoother with lots of people around. At normal camera distance a person takes about 12,000 triangles to draw instead of 30,000, and far away about 7,000. Up close (and in the Character Workshop) they're exactly as detailed as before, and from a distance they look the same.
